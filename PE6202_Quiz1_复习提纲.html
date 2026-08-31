@@ -1,0 +1,934 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>PE6202 Quiz 1 复习提纲</title>
+<style>
+  :root {
+    --primary: #1e40af;
+    --primary-light: #eff6ff;
+    --accent: #0ea5e9;
+    --danger: #dc2626;
+    --danger-bg: #fef2f2;
+    --success: #059669;
+    --success-bg: #ecfdf5;
+    --warning: #d97706;
+    --warning-bg: #fffbeb;
+    --gray-50: #f9fafb;
+    --gray-100: #f3f4f6;
+    --gray-200: #e5e7eb;
+    --gray-300: #d1d5db;
+    --gray-500: #6b7280;
+    --gray-700: #374151;
+    --gray-900: #111827;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+    background: var(--gray-50);
+    color: var(--gray-900);
+    line-height: 1.7;
+  }
+  .container { max-width: 960px; margin: 0 auto; padding: 24px 16px; }
+
+  /* Header */
+  .header {
+    background: linear-gradient(135deg, #1e3a8a 0%, #1e40af 50%, #0ea5e9 100%);
+    color: white;
+    border-radius: 16px;
+    padding: 36px 32px;
+    margin-bottom: 28px;
+    box-shadow: 0 4px 24px rgba(30,64,175,0.25);
+  }
+  .header h1 { font-size: 30px; margin-bottom: 6px; }
+  .header .subtitle { font-size: 15px; opacity: 0.92; margin-bottom: 18px; }
+  .meta-grid { display: flex; gap: 16px; flex-wrap: wrap; }
+  .meta-item { background: rgba(255,255,255,0.18); border-radius: 10px; padding: 10px 18px; }
+  .meta-item .num { font-size: 20px; font-weight: 700; }
+  .meta-item .label { font-size: 12px; opacity: 0.85; }
+
+  /* TOC */
+  .toc {
+    background: white;
+    border-radius: 12px;
+    padding: 24px 28px;
+    margin-bottom: 28px;
+    border: 1px solid var(--gray-200);
+    box-shadow: 0 1px 3px rgba(0,0,0,0.06);
+  }
+  .toc h2 { font-size: 18px; color: var(--primary); margin-bottom: 14px; }
+  .toc ol { padding-left: 22px; }
+  .toc li { margin-bottom: 6px; font-size: 14px; }
+  .toc a { color: var(--primary); text-decoration: none; }
+  .toc a:hover { text-decoration: underline; }
+  .toc .weight { color: var(--gray-500); font-size: 12px; margin-left: 6px; }
+
+  /* Week section */
+  .week-section {
+    background: white;
+    border-radius: 14px;
+    padding: 28px 30px;
+    margin-bottom: 24px;
+    border: 1px solid var(--gray-200);
+    box-shadow: 0 1px 4px rgba(0,0,0,0.06);
+    scroll-margin-top: 20px;
+  }
+  .week-header {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    margin-bottom: 20px;
+    padding-bottom: 14px;
+    border-bottom: 2px solid var(--primary-light);
+  }
+  .week-badge {
+    background: var(--primary);
+    color: white;
+    font-weight: 700;
+    font-size: 13px;
+    padding: 6px 14px;
+    border-radius: 20px;
+    white-space: nowrap;
+  }
+  .week-title { font-size: 20px; font-weight: 700; color: var(--gray-900); }
+
+  /* Sub heading */
+  .sub-heading {
+    font-size: 15px;
+    font-weight: 700;
+    color: var(--primary);
+    margin: 20px 0 10px;
+    padding-left: 10px;
+    border-left: 3px solid var(--accent);
+  }
+
+  /* Content blocks */
+  .content-block { margin-bottom: 14px; }
+  .content-block p { margin-bottom: 6px; font-size: 14px; }
+  .content-block ul, .content-block ol { padding-left: 22px; margin-bottom: 8px; }
+  .content-block li { font-size: 14px; margin-bottom: 4px; }
+
+  /* Key point box */
+  .key-box {
+    background: var(--primary-light);
+    border-left: 4px solid var(--primary);
+    border-radius: 0 8px 8px 0;
+    padding: 14px 18px;
+    margin: 12px 0;
+    font-size: 14px;
+  }
+  .key-box .label { font-weight: 700; color: var(--primary); margin-bottom: 4px; }
+
+  /* Trap box */
+  .trap-box {
+    background: var(--danger-bg);
+    border-left: 4px solid var(--danger);
+    border-radius: 0 8px 8px 0;
+    padding: 14px 18px;
+    margin: 12px 0;
+    font-size: 14px;
+  }
+  .trap-box .label { font-weight: 700; color: var(--danger); margin-bottom: 4px; }
+
+  /* Tip box */
+  .tip-box {
+    background: var(--success-bg);
+    border-left: 4px solid var(--success);
+    border-radius: 0 8px 8px 0;
+    padding: 14px 18px;
+    margin: 12px 0;
+    font-size: 14px;
+  }
+  .tip-box .label { font-weight: 700; color: var(--success); margin-bottom: 4px; }
+
+  /* Warning box */
+  .warn-box {
+    background: var(--warning-bg);
+    border-left: 4px solid var(--warning);
+    border-radius: 0 8px 8px 0;
+    padding: 14px 18px;
+    margin: 12px 0;
+    font-size: 14px;
+  }
+  .warn-box .label { font-weight: 700; color: var(--warning); margin-bottom: 4px; }
+
+  /* Table */
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    margin: 12px 0;
+    font-size: 13px;
+  }
+  th, td {
+    border: 1px solid var(--gray-200);
+    padding: 8px 12px;
+    text-align: left;
+  }
+  th { background: var(--primary-light); color: var(--primary); font-weight: 700; }
+  tr:nth-child(even) { background: var(--gray-50); }
+
+  /* Code / regex */
+  code, .regex {
+    background: var(--gray-100);
+    padding: 2px 7px;
+    border-radius: 4px;
+    font-family: "Consolas", "Monaco", monospace;
+    font-size: 13px;
+    color: #be185d;
+  }
+  .regex-block {
+    background: #1e293b;
+    color: #e2e8f0;
+    padding: 12px 16px;
+    border-radius: 8px;
+    font-family: "Consolas", "Monaco", monospace;
+    font-size: 13px;
+    margin: 8px 0;
+    overflow-x: auto;
+  }
+  .regex-block .comment { color: #94a3b8; }
+
+  /* Exam strategy */
+  .strategy-section {
+    background: linear-gradient(135deg, #f0f9ff 0%, #ecfdf5 100%);
+    border-radius: 14px;
+    padding: 28px 30px;
+    margin-bottom: 24px;
+    border: 1px solid var(--gray-200);
+  }
+  .strategy-section h2 { color: var(--primary); margin-bottom: 16px; font-size: 20px; }
+
+  .footer {
+    text-align: center;
+    padding: 24px;
+    color: var(--gray-500);
+    font-size: 13px;
+  }
+
+  @media print {
+    .week-section { break-inside: avoid; }
+    body { background: white; }
+  }
+  @media (max-width: 600px) {
+    .header { padding: 24px 20px; }
+    .header h1 { font-size: 24px; }
+    .week-section { padding: 20px 18px; }
+  }
+</style>
+</head>
+<body>
+<div class="container">
+
+  <!-- Header -->
+  <div class="header">
+    <h1>PE6202 Quiz 1 复习提纲</h1>
+    <div class="subtitle">Robotic Process Automation · 30道单选题 · 覆盖 Week 1–5</div>
+    <div class="meta-grid">
+      <div class="meta-item"><div class="num">5</div><div class="label">周次</div></div>
+      <div class="meta-item"><div class="num">30</div><div class="label">题目</div></div>
+      <div class="meta-item"><div class="num">4</div><div class="label">选项/题</div></div>
+      <div class="meta-item"><div class="num">~8/6/6/5/5</div><div class="label">题量分布</div></div>
+    </div>
+  </div>
+
+  <!-- TOC -->
+  <div class="toc">
+    <h2>目录</h2>
+    <ol>
+      <li><a href="#week1">Week 1 · RPA 基础概念</a><span class="weight">（约8题 · 最高频）</span></li>
+      <li><a href="#week2">Week 2 · 数据处理与正则表达式</a><span class="weight">（约6题）</span></li>
+      <li><a href="#week3">Week 3 · PDF 文档理解</a><span class="weight">（约6题）</span></li>
+      <li><a href="#week4">Week 4 · Agentic 自动化</a><span class="weight">（约5题）</span></li>
+      <li><a href="#week5">Week 5 · 开发生命周期</a><span class="weight">（约5题）</span></li>
+      <li><a href="#strategy">应试策略与易错点汇总</a></li>
+    </ol>
+  </div>
+
+  <!-- ==================== WEEK 1 ==================== -->
+  <div class="week-section" id="week1">
+    <div class="week-header">
+      <span class="week-badge">WEEK 1</span>
+      <span class="week-title">RPA 基础概念</span>
+    </div>
+
+    <div class="sub-heading">1. RPA 定义</div>
+    <div class="content-block">
+      <p>RPA = <strong>软件</strong>，通过读取屏幕、点击、输入、复制来操作其他软件的<strong>用户界面（UI）</strong>，执行基于规则的重复性数字任务。</p>
+      <ul>
+        <li><strong>Robotic</strong>：运行在 PC/服务器上的软件程序，<strong>无物理形态</strong></li>
+        <li><strong>Process</strong>：从触发到结果的一系列步骤</li>
+        <li><strong>Automation</strong>：按计划或触发自动运行，无需人工</li>
+      </ul>
+    </div>
+
+    <div class="sub-heading">2. 四大误解（RPA is NOT）</div>
+    <table>
+      <tr><th>误解</th><th>正解</th></tr>
+      <tr><td>物理机器人</td><td>是软件，全自动后台只有普通电脑</td></tr>
+      <tr><td>人工智能</td><td>标准 RPA 只遵循开发者写的规则，<strong>不学习、不推理</strong>；AI 可叠加但不是 RPA 本身</td></tr>
+      <tr><td>系统替代品</td><td>运行在现有系统之上，<strong>不修改</strong>底层 ERP/邮件/网站</td></tr>
+      <tr><td>糟糕流程的解药</td><td>自动化低效流程 = 更高速度地产生同样的低效，<strong>先重设计流程</strong></td></tr>
+    </table>
+
+    <div class="sub-heading">3. RPA vs 系统集成</div>
+    <table>
+      <tr><th>维度</th><th>系统集成</th><th>RPA</th></tr>
+      <tr><td>连接方式</td><td>系统 A 通过 API/数据库直连系统 B</td><td>机器人通过 UI（点击+键盘）操作</td></tr>
+      <tr><td>构建难度</td><td>高（需开发接口）</td><td>中</td></tr>
+      <tr><td>可靠性</td><td>快速可靠</td><td>屏幕变化时会失败</td></tr>
+      <tr><td>适用范围</td><td>需已有接口</td><td>任何人能操作的应用</td></tr>
+    </table>
+    <div class="key-box"><div class="label">核心对比结论</div>RPA 比替换系统省力、比宏范围广，但比接口可靠性低。</div>
+
+    <div class="sub-heading">4. Attended vs Unattended</div>
+    <table>
+      <tr><th>维度</th><th>Attended（有人值守）</th><th>Unattended（无人值守）</th></tr>
+      <tr><td>运行位置</td><td>员工桌面</td><td>服务器/虚拟机</td></tr>
+      <tr><td>启动方式</td><td>人工按需启动</td><td>计划/队列/事件触发</td></tr>
+      <tr><td>典型场景</td><td>呼叫中心、前台</td><td>夜间批处理、后台</td></tr>
+      <tr><td>授权方式</td><td>按<strong>用户</strong>授权</td><td>按<strong>机器人</strong>授权</td></tr>
+    </table>
+
+    <div class="sub-heading">5. UiPath 平台三组件</div>
+    <div class="content-block">
+      <ul>
+        <li><strong>Studio</strong>（设计）：开发者拖拽/录制构建自动化</li>
+        <li><strong>Robot</strong>（执行）：操作鼠标键盘屏幕的程序</li>
+        <li><strong>Orchestrator</strong>（编排）：中央控制——部署、调度、凭证、队列、日志</li>
+      </ul>
+    </div>
+    <div class="tip-box"><div class="label">记忆口诀</div>设计用 Studio，执行靠 Robot，管控找 Orchestrator。其他厂商名字不同但概念一致。</div>
+
+    <div class="sub-heading">6. 自动化的组成要素</div>
+    <div class="content-block">
+      <ul>
+        <li><strong>Trigger</strong>：什么启动它（计划、新邮件、文件、按钮）</li>
+        <li><strong>Activities</strong>：有序步骤（打开浏览器、点击、输入、读单元格、发邮件）</li>
+        <li><strong>Selectors</strong>：机器人如何识别屏幕上的按钮/字段</li>
+        <li><strong>Data</strong>：步骤间传递值的变量和参数</li>
+        <li><strong>Exception handling</strong>：屏幕不出现/值缺失时怎么办</li>
+        <li><strong>Logging</strong>：每一步、结果和错误的记录</li>
+      </ul>
+    </div>
+    <div class="trap-box"><div class="label">高频考点</div>Exception handling 和 Logging 常在开发中被遗漏，但<strong>生产环境上线前必须有</strong>。</div>
+
+    <div class="sub-heading">7. Selectors（选择器）</div>
+    <div class="content-block">
+      <p>Selector 通过元素属性（如 <code>id='btnSubmit'</code>）识别屏幕上的唯一元素。<strong>元素一变，selector 就不匹配，自动化停止。</strong></p>
+      <p>导致 selector 失效的常见原因：</p>
+      <ul>
+        <li>厂商更新页面并重命名按钮</li>
+        <li>出现开发时没有的对话框</li>
+        <li>窗口大小不同导致布局变化</li>
+        <li>屏幕分辨率或语言设置不同</li>
+      </ul>
+    </div>
+
+    <div class="sub-heading">8. 选流程的 6 个好标准</div>
+    <div class="content-block">
+      <ol>
+        <li><strong>High volume</strong>（高频运行，建造成本可回收）</li>
+        <li><strong>Rule-based</strong>（每个决策都能写成 if-then，无需专业判断）</li>
+        <li><strong>Structured input</strong>（数据以一致的数字形式到达）</li>
+        <li><strong>Stable process</strong>（步骤近期未变、预计不变）</li>
+        <li><strong>Stable systems</strong>（应用近期不会升级/替换）</li>
+        <li><strong>Low exception rate</strong>（大多数走主路径，异常可转人工）</li>
+      </ol>
+    </div>
+    <div class="key-box"><div class="label">关键数字</div>很少有流程满足全部 6 条，<strong>满足 3-4 条通常就可以推进</strong>。</div>
+
+    <div class="sub-heading">9. 不适合自动化的 6 个特征</div>
+    <table>
+      <tr><th>特征</th><th>原因</th></tr>
+      <tr><td>需要判断（Requires judgement）</td><td>老手回答"看情况"，规则机器人做不了</td></tr>
+      <tr><td>频繁变化（Changes frequently）</td><td>每月返工消耗掉自动化节省</td></tr>
+      <tr><td>纸质/自由文本（Paper or free text）</td><td>扫描件/非结构化邮件需文档 AI，非标准 RPA</td></tr>
+      <tr><td>低交易量（Low volume）</td><td>一年 20 笔无法回收 4 周开发成本</td></tr>
+      <tr><td>不稳定系统（Unstable systems）</td><td>系统升级会让自动化停摆</td></tr>
+      <tr><td>正在被替换（Already being replaced）</td><td>系统变更已立项，不要自动化现有变通方案</td></tr>
+    </table>
+
+    <div class="sub-heading">10. 项目失败的最常见原因</div>
+    <div class="key-box"><div class="label">课程原话</div>"Selecting the right process matters more than building it well. Most failures are selection failures."</div>
+    <div class="content-block">
+      <p>失败原因多为<strong>组织问题而非技术问题</strong>：</p>
+      <ul>
+        <li>选错流程（因为显眼/方便而非符合标准）</li>
+        <li>无流程负责人（IT 交付后业务无人负责）</li>
+        <li>无治理（跨部门散布，无标准/登记/监督）</li>
+        <li>维护未预算（只建了第一年，后续维护无经费）</li>
+        <li>收益夸大（承诺裁员但无法证明）</li>
+        <li>当作纯 IT 项目（没让实际操作人员参与，流程建模错误）</li>
+      </ul>
+    </div>
+
+    <div class="sub-heading">11. 控制含义（Control Implications）</div>
+    <div class="content-block">
+      <p><strong>适用于人类用户的控制同样适用于自动化。</strong></p>
+      <ul>
+        <li><strong>Identity</strong>：自动化需要自己的命名账户，<strong>不能借用人类登录</strong>，否则问责丢失</li>
+        <li><strong>Least privilege</strong>：只授予任务所需的最小权限，广泛访问权是常设风险</li>
+        <li><strong>Segregation of duties (SoD)</strong>：自动化不能同时发起和批准同一笔交易</li>
+        <li><strong>Change control</strong>：代码需版本控制、审查、测试、批准发布流程</li>
+        <li><strong>Monitoring</strong>：必须有人监控队列和异常日志</li>
+        <li><strong>Continuity</strong>：自动化停止时必须有经过测试的人工回退方案</li>
+      </ul>
+    </div>
+    <div class="trap-box"><div class="label">易错陷阱</div>题目常问"哪项说法错误"——"因为是机器所以可以同时发起和批准交易"是典型错误选项。</div>
+
+    <div class="sub-heading">12. RPA 发展三阶段</div>
+    <table>
+      <tr><th>阶段</th><th>名称</th><th>特征</th></tr>
+      <tr><td>Stage 1</td><td><strong>Task automation</strong></td><td>规则机器人操作屏幕，结构化数据，固定步骤，无判断。这是标准 RPA，仍承担大部分生产工作</td></tr>
+      <tr><td>Stage 2</td><td><strong>Intelligent automation</strong></td><td>RPA + 文档理解 + 机器学习，机器人能读发票图片/分类记录再行动</td></tr>
+      <tr><td>Stage 3</td><td><strong>Agentic automation</strong></td><td>AI 代理规划决策，规则机器人执行。<strong>治理是主要难点</strong></td></tr>
+    </table>
+    <div class="key-box"><div class="label">重要结论</div>Stage 3 <strong>不替代</strong> Stage 1。Agent 做决策，Robot 做重复执行。当前系统是两者结合。AI 没有让 RPA 过时。</div>
+
+    <div class="sub-heading">13. 市场数据（了解即可）</div>
+    <div class="content-block">
+      <ul>
+        <li>2026 年全球 RPA 市场约 <strong>US$35bn</strong>（前一年约 $28bn）</li>
+        <li>到 2030 年代中期预计复合年增长率 <strong>24%</strong></li>
+        <li>约 <strong>1/3</strong> 的 RPA 支出来自银行、金融服务和保险（BFSI）</li>
+        <li>约 <strong>60%</strong> 的财富 500 强使用单一厂商的自动化</li>
+        <li>主要厂商：UiPath（市场领导者，约 1/3 份额）、Automation Anywhere、Microsoft Power Automate、SS&C Blue Prism</li>
+      </ul>
+    </div>
+  </div>
+
+  <!-- ==================== WEEK 2 ==================== -->
+  <div class="week-section" id="week2">
+    <div class="week-header">
+      <span class="week-badge">WEEK 2</span>
+      <span class="week-title">数据处理与正则表达式</span>
+    </div>
+
+    <div class="sub-heading">1. DataTable 核心概念</div>
+    <div class="key-box"><div class="label">最重要的一句话</div>DataTable 是<strong>内存中的副本</strong>，不是与表格的实时链接。修改副本不会改变原表格，<strong>必须用 Write Range 写回</strong>。</div>
+    <div class="trap-box"><div class="label">初级开发者常见错误</div>自动化跑完后表格看起来没变——通常是因为只改了内存副本，忘记写回。</div>
+
+    <div class="sub-heading">2. DataTable 结构</div>
+    <div class="content-block">
+      <ul>
+        <li><strong>列（Columns）</strong>：有名称和数据类型，默认类型是 text</li>
+        <li><strong>行（Rows）</strong>：<strong>从 0 开始编号</strong></li>
+        <li><strong>表头行不是数据行</strong>——它是列名</li>
+      </ul>
+    </div>
+    <div class="trap-box"><div class="label">必考陷阱：索引偏移</div>第一行数据的索引是 <strong>0</strong>，不是 1。表头行完全不算。这就是练习中"plus two"偏移的来源。<br>例：有表头行 + 3 行数据，第一行数据（Aisha）的索引 = <strong>0</strong>。</div>
+
+    <div class="sub-heading">3. 读取数据（Read Range）</div>
+    <div class="content-block">
+      <ul>
+        <li><strong>AddHeaders 属性</strong>：勾选后第一行作为列名，不进入数据行</li>
+        <li>读取单元格值：用列名或索引访问，如 <code>row("Email")</code> 或 <code>row(1)</code></li>
+      </ul>
+    </div>
+
+    <div class="sub-heading">4. 写入数据</div>
+    <div class="content-block">
+      <p>向已有数据的表格写入时有三种模式：</p>
+      <ul>
+        <li><strong>Overwrite</strong>（覆盖）：替换目标范围内容</li>
+        <li><strong>Append</strong>（追加）：在已有数据下方添加</li>
+        <li><strong>Insert</strong>（插入）：在指定位置插入新行</li>
+      </ul>
+    </div>
+    <div class="warn-box"><div class="label">注意</div>写入前检查 header 设置，否则表头可能被当作数据行写入。</div>
+
+    <div class="sub-heading">5. 正则表达式基础符号</div>
+    <table>
+      <tr><th>类别</th><th>符号</th><th>含义</th></tr>
+      <tr><td rowspan="4">字符类型</td><td><code>\d</code></td><td>任何数字（digit）</td></tr>
+      <tr><td><code>\w</code></td><td>字母、数字或下划线</td></tr>
+      <tr><td><code>\s</code></td><td>任何空白字符</td></tr>
+      <tr><td><code>.</code></td><td>任何字符（注意：不是字面量点号！）</td></tr>
+      <tr><td rowspan="4">数量</td><td><code>+</code></td><td>一个或多个</td></tr>
+      <tr><td><code>*</code></td><td>零个或多个</td></tr>
+      <tr><td><code>?</code></td><td>零个或一个（可选）</td></tr>
+      <tr><td><code>{2,4}</code></td><td>2 到 4 个</td></tr>
+      <tr><td rowspan="4">集合与位置</td><td><code>[abc]</code></td><td>a、b、c 中的任意一个</td></tr>
+      <tr><td><code>[^abc]</code></td><td>除 a、b、c 外的任意字符</td></tr>
+      <tr><td><code>[a-z]</code></td><td>a 到 z 范围内的任意字符</td></tr>
+      <tr><td><code>^</code> 和 <code>$</code></td><td>文本开头和结尾</td></tr>
+    </table>
+
+    <div class="sub-heading">6. 转义（Escape）—— 高频考点</div>
+    <div class="trap-box"><div class="label">必考：为什么点号前要加反斜杠？</div>点号 <code>.</code> 在正则中表示"任何字符"。要匹配实际的句号（如邮箱中的 .com），必须用 <code>\.</code> 转义。<br>同理：<code>+</code>、<code>*</code>、<code>?</code>、括号、<code>$</code> 等符号都需要转义才能表示字面量。<br>反例：<code>\w+.\w+</code> 会接受没有点号的邮箱（因为 . 匹配任意字符），这是 bug。</div>
+
+    <div class="sub-heading">7. 必背常用模式</div>
+    <div class="regex-block">
+<span class="comment"># 纯数字</span>
+^\d+$
+
+<span class="comment"># 金额（可选两位小数）</span>
+^\d+(\.\d{2})?$
+
+<span class="comment"># 日期 YYYY-MM-DD（如 2026-04-30）</span>
+^\d{4}-\d{2}-\d{2}$
+
+<span class="comment"># 参考号（如 INV-00123）</span>
+^INV-\d{5}$
+
+<span class="comment"># 新加坡手机/座机（8位，以6/8/9开头）</span>
+^[689]\d{7}$
+
+<span class="comment"># 非空文本</span>
+^\s*\S.*$
+
+<span class="comment"># 邮箱格式</span>
+^[\w\.]+@\w+\.\w+$
+    </div>
+
+    <div class="sub-heading">8. 邮箱模式逐段解析</div>
+    <div class="regex-block">^[\w\.]+@\w+\.\w+$</div>
+    <table>
+      <tr><th>部分</th><th>含义</th></tr>
+      <tr><td><code>^</code></td><td>文本开头</td></tr>
+      <tr><td><code>[\w\.]+</code></td><td>一个或多个字母/数字/下划线/点号（用户名部分）</td></tr>
+      <tr><td><code>@</code></td><td>字面量 @ 符号</td></tr>
+      <tr><td><code>\w+</code></td><td>一个或多个字母/数字（域名主体）</td></tr>
+      <tr><td><code>\.</code></td><td>字面量点号（转义！）</td></tr>
+      <tr><td><code>\w+</code></td><td>一个或多个字母/数字（顶级域名）</td></tr>
+      <tr><td><code>$</code></td><td>文本结尾</td></tr>
+    </table>
+
+    <div class="sub-heading">9. 新加坡电话模式解析</div>
+    <div class="regex-block">^[689]\d{7}$</div>
+    <div class="content-block">
+      <ul>
+        <li><code>[689]</code>：第一位是 6、8 或 9 中的<strong>一个</strong>（不是"689"这个序列）</li>
+        <li><code>\d{7}</code>：后跟恰好 <strong>7</strong> 位数字</li>
+        <li>总共 <strong>8</strong> 位数字</li>
+      </ul>
+    </div>
+    <div class="trap-box"><div class="label">易错</div><code>[689]</code> 是字符集（三选一），不是"以689开头"。题目常出混淆选项。</div>
+
+    <div class="sub-heading">10. 邮箱通过/失败案例分析</div>
+    <table>
+      <tr><th>邮箱</th><th>结果</th><th>原因</th></tr>
+      <tr><td>aisha.k@corp.com</td><td>通过</td><td>符合模式</td></tr>
+      <tr><td>ben@corp.com</td><td>通过</td><td>用户名部分 \w+ 允许</td></tr>
+      <tr><td>finance@sub.corp.co.uk</td><td>失败</td><td>域名部分有多个点号，模式只允许一个 \.</td></tr>
+      <tr><td>oneill-smith@corp.com</td><td>失败</td><td>用户名含连字符 -，不在 [\w\.] 字符集中</td></tr>
+    </table>
+  </div>
+
+  <!-- ==================== WEEK 3 ==================== -->
+  <div class="week-section" id="week3">
+    <div class="week-header">
+      <span class="week-badge">WEEK 3</span>
+      <span class="week-title">PDF 文档理解（Document Understanding）</span>
+    </div>
+
+    <div class="sub-heading">1. 为什么需要 ML 而不是规则</div>
+    <div class="content-block">
+      <p>不同供应商的发票布局不同，但信息相同。规则方法按位置找字段会失败。<strong>ML 模型按"含义"而非"位置"读取字段</strong>——一个模型处理所有布局。</p>
+    </div>
+
+    <div class="sub-heading">2. 文档数据提取五步骤（必考顺序）</div>
+    <div class="key-box"><div class="label">五步法（顺序不能错）</div>
+    <strong>Digitise → Classify → Extract → Validate → Export</strong></div>
+    <table>
+      <tr><th>步骤</th><th>做什么</th><th>要点</th></tr>
+      <tr><td><strong>1. Digitise</strong></td><td>文件转文字，记录每个词在页面上的位置</td><td>扫描件在此步骤运行 OCR</td></tr>
+      <tr><td><strong>2. Classify</strong></td><td>判断文档类型，选对模型</td><td>练习中因手动指定类型而跳过</td></tr>
+      <tr><td><strong>3. Extract</strong></td><td>读取字段值和置信度</td><td>核心步骤，由 Extract Document Data 活动完成</td></tr>
+      <tr><td><strong>4. Validate</strong></td><td>按阈值/规则/人工检查值</td><td>决定 STP 还是 HITL</td></tr>
+      <tr><td><strong>5. Export</strong></td><td>将值写入目标位置</td><td>练习中写入 Google Sheet</td></tr>
+    </table>
+
+    <div class="sub-heading">3. Extract Document Data 活动的四个输入框</div>
+    <table>
+      <tr><th>框</th><th>填什么</th><th>说明</th></tr>
+      <tr><td><strong>Input</strong></td><td>CurrentItem</td><td>外层循环传来的 PDF 文件；也可接 Document Data 对象</td></tr>
+      <tr><td><strong>Project</strong></td><td>Predefined</td><td>选模型家族：开箱即用型</td></tr>
+      <tr><td><strong>Extractor</strong></td><td>Invoices</td><td>家族内的具体模型</td></tr>
+      <tr><td><strong>Output</strong></td><td>documentData</td><td>模型读取的所有内容</td></tr>
+    </table>
+
+    <div class="sub-heading">4. 三个值得知道的属性</div>
+    <div class="content-block">
+      <ul>
+        <li><strong>Generate Data Type</strong>：True → 可用点号访问的类型化字段（如 <code>documentData.Data.VendorName.Value</code>）；False → 普通字典，按名查找，拼写错误变成运行时错误</li>
+        <li><strong>Auto-validation</strong>：默认关闭。置信度阈值为 0 意味着不检查任何内容</li>
+        <li><strong>Timeout (seconds)</strong>：默认 3600，建议保留。生成式调用慢，短超时会直接失败</li>
+      </ul>
+    </div>
+
+    <div class="sub-heading">5. Document Data 对象</div>
+    <div class="key-box"><div class="label">核心属性</div>每个字段都有：<br>
+    <strong>.Value</strong> = 模型读取的文本<br>
+    <strong>.Confidence</strong> = 0 到 1 的置信度（用于决定是否需要人工审核）</div>
+    <div class="content-block">
+      <p>访问示例：</p>
+      <ul>
+        <li><code>documentData.Data.VendorName.Value</code></li>
+        <li><code>documentData.Data.InvoiceNumber.Value</code></li>
+        <li><code>documentData.Data.InvoiceDate.Value</code></li>
+        <li><code>documentData.Data.Items</code> → 这是一个<strong>表格</strong>（行项目）</li>
+      </ul>
+    </div>
+
+    <div class="sub-heading">6. Header fields vs Line items（必考）</div>
+    <table>
+      <tr><th>维度</th><th>Header fields</th><th>Line items</th></tr>
+      <tr><td>数量</td><td>每个文档<strong>一个值</strong></td><td>一个<strong>表格</strong>，行数取决于发票商品行数</td></tr>
+      <tr><td>示例字段</td><td>VendorName, InvoiceNumber, InvoiceDate, DueDate, TotalAmount, Currency</td><td>Description, Quantity, UnitPrice, LineAmount（在 Items 表中）</td></tr>
+      <tr><td>访问方式</td><td><code>documentData.Data.VendorName.Value</code></td><td>需 <code>For Each currentItems In documentData.Data.Items</code> 循环</td></tr>
+    </table>
+    <div class="trap-box"><div class="label">嵌套循环</div>处理发票时需要<strong>循环套循环</strong>：外层遍历文件夹中的 PDF，内层遍历每个 PDF 的行项目。</div>
+
+    <div class="sub-heading">7. Predefined vs Generative Predefined（高频对比）</div>
+    <table>
+      <tr><th>维度</th><th>Predefined</th><th>Generative Predefined</th></tr>
+      <tr><td>谁决定字段</td><td><strong>模型决定</strong>，字段列表固定</td><td><strong>用户决定</strong>，自定义字段名和指令</td></tr>
+      <tr><td>选择方式</td><td>按文档类型选（Invoices, Receipts, PO, Bank Statements, Passports）</td><td>按布局选（Long Document Simple Layout 等）</td></tr>
+      <tr><td>需要写 prompt/训练吗</td><td>不需要，两个下拉框即可开始</td><td>需为每个字段写名称+指令</td></tr>
+      <tr><td>适用场景</td><td>全球通用的标准文档</td><td>无标准模型的文档（租约、服务协议、政策等）</td></tr>
+      <tr><td>速度/计费</td><td>快，标准计费</td><td>更慢，计费不同，Automation Suite 上不可用</td></tr>
+    </table>
+
+    <div class="sub-heading">8. Invoices 模型规格</div>
+    <div class="content-block">
+      <ul>
+        <li><strong>27 个字段</strong>（Header fields，如 VendorName, InvoiceNumber, TotalAmount 等）</li>
+        <li><strong>7 个行项目列</strong>（Items 表，如 Description, Quantity, UnitPrice, LineAmount 等）</li>
+        <li><strong>1 个货币分类器</strong></li>
+      </ul>
+    </div>
+    <div class="warn-box"><div class="label">注意</div>字段名由模型决定，不是你选的。向客户承诺字段前先查官方文档列表。</div>
+
+    <div class="sub-heading">9. STP vs HITL</div>
+    <table>
+      <tr><th>概念</th><th>全称</th><th>含义</th></tr>
+      <tr><td><strong>STP</strong></td><td>Straight Through Processing</td><td>所有依赖字段都通过置信度阈值和算术检查，文档被读取、写入、关闭，<strong>无需任何人查看</strong>。达到此标准的文档比例 = STP 率</td></tr>
+      <tr><td><strong>HITL</strong></td><td>Human in the Loop</td><td>某个字段不达标或规则失败，文档被扣留，人工查看模型读取结果并确认/纠正。UiPath 中是 Action Center 里的 validation task</td></tr>
+    </table>
+
+    <div class="sub-heading">10. 阈值设置的四个决策</div>
+    <div class="content-block">
+      <ol>
+        <li><strong>阈值设在哪</strong>：太高→全部排队；太低→错误数字进账本。文档中没有"正确"阈值</li>
+        <li><strong>按字段设不同阈值</strong>：错误的银行账号比错误的付款条款代价大得多</li>
+        <li><strong>置信 ≠ 正确</strong>：模型可能很确定但错了。要做算术检查（行项目之和 = 净额，净额 + 税 = 总额）</li>
+        <li><strong>有人清理队列</strong>：交易量 × 异常率 = 每日工作量。无人值守的队列只是把延迟后移</li>
+      </ol>
+    </div>
+    <div class="tip-box"><div class="label">数据飞轮</div>人工每次纠正都是标注数据。反馈回去→异常率下降；忽略它→明年和今年一样。</div>
+
+    <div class="sub-heading">11. 从 PDF 文件夹到汇总表的工作流</div>
+    <div class="content-block">
+      <p>每个 PDF 经历四步表格操作：</p>
+      <ol>
+        <li><strong>Write Cell × 7</strong>：在 Individual 表上构建一张发票的数据块（3 个 header + 4 个 line item 列/行）</li>
+        <li><strong>Read Range</strong>：将整个数据块读入 readRange</li>
+        <li><strong>Write Range (Append)</strong>：将数据块追加到 Overall 表底部</li>
+        <li><strong>Delete Range</strong>：清空 Individual 表，为下一个 PDF 做准备</li>
+      </ol>
+    </div>
+    <div class="trap-box"><div class="label">常见 Bug</div>如果漏掉第 5 步（Delete Range），不会报错，但 Overall 表会<strong>静默地重复</strong>每张发票。</div>
+
+    <div class="sub-heading">12. 索引 +1 的原因</div>
+    <div class="content-block">
+      <p>For Each 循环给出<strong>从 0 开始</strong>的索引，但电子表格行<strong>从 1 开始</strong>。所以 <code>CurrentRowNumber = index + 1</code>。</p>
+    </div>
+    <div class="trap-box"><div class="label">Header 字段只写在第一行</div>Vendor、发票号、日期只写在每个数据块的第 1 行。Append 到 Overall 后，这三个值只出现在每张发票的第一行。要么之后 fill down，要么在 item 循环内也写入它们，让每行都独立完整。</div>
+  </div>
+
+  <!-- ==================== WEEK 4 ==================== -->
+  <div class="week-section" id="week4">
+    <div class="week-header">
+      <span class="week-badge">WEEK 4</span>
+      <span class="week-title">Agentic 自动化（智能体自动化）</span>
+    </div>
+
+    <div class="sub-heading">1. 为什么规则不够用</div>
+    <div class="content-block">
+      <p>客户邮件是自由文本，同一请求有无数种说法（"Can I move my Tuesday slot" / "Tuesday no longer works" / "pls reschedule" 都是 Change）。If/Switch 无法穷举所有措辞。</p>
+    </div>
+
+    <div class="sub-heading">2. Agentic Automation 定义</div>
+    <div class="key-box"><div class="label">核心定义</div>语言模型被赋予<strong>目标、工具集和自由选择权</strong>，在运行时决定调用哪个工具及传递什么值。</div>
+    <table>
+      <tr><th>角色</th><th>做什么</th></tr>
+      <tr><td><strong>你（开发者）</strong></td><td>写指令、提供工具</td></tr>
+      <tr><td><strong>模型</strong></td><td>在<strong>运行时</strong>（而非设计时）决定步骤</td></tr>
+      <tr><td><strong>RPA Activities</strong></td><td>实际执行点击、读表、发邮件——模型不直接做这些</td></tr>
+    </table>
+
+    <div class="sub-heading">3. Agent 的四个组成部分（必考）</div>
+    <div class="key-box"><div class="label">四要素</div>
+    <strong>Instructions + Context + Tools + Output</strong></div>
+    <table>
+      <tr><th>部分</th><th>对应</th><th>内容</th></tr>
+      <tr><td><strong>1. Instructions</strong></td><td>System prompt</td><td>角色、规则、可用工具、输出格式——<strong>固定不变</strong></td></tr>
+      <tr><td><strong>2. Context</strong></td><td>User prompt</td><td>当前客户的邮件正文和地址——<strong>每次运行变化</strong></td></tr>
+      <tr><td><strong>3. Tools</strong></td><td>RPA 工作流</td><td>Agent 可调用的工具（如 Appointment Check Workflow）</td></tr>
+      <tr><td><strong>4. Output</strong></td><td>返回值</td><td>Agent 必须返回的内容（如回复邮件文本 EmailReply）</td></tr>
+    </table>
+
+    <div class="sub-heading">4. System prompt vs User prompt（高频考点）</div>
+    <table>
+      <tr><th>维度</th><th>System prompt</th><th>User prompt</th></tr>
+      <tr><td>变化频率</td><td><strong>固定</strong>，每次运行相同</td><td><strong>每次运行变化</strong>，携带当前行数据</td></tr>
+      <tr><td>内容</td><td>角色、步骤、规则、输出格式</td><td>当前客户邮件正文、邮箱地址</td></tr>
+      <tr><td>提供方式</td><td>作为文本文件，粘贴使用</td><td>作为文本文件，含占位符模板</td></tr>
+    </table>
+    <div class="trap-box"><div class="label">诊断技巧（必考）</div>
+    <ul>
+      <li><strong>每次都错</strong> → 检查 <strong>system prompt</strong>（角色/规则/格式有问题）</li>
+      <li><strong>只有部分行错</strong> → 检查 <strong>user prompt 或数据</strong>（某些邮件内容导致问题）</li>
+    </ul></div>
+
+    <div class="sub-heading">5. 三个项目的架构</div>
+    <div class="content-block">
+      <p>一个解决方案包含三个项目：</p>
+      <ol>
+        <li><strong>Appointment Reply Workflow</strong>（RPA 工作流）：读邮件表 → 调用 Agent → 发送回复</li>
+        <li><strong>Agent</strong>（中间项目）：读邮件、决定做什么、调用工具</li>
+        <li><strong>Appointment Check Workflow</strong>（RPA 工作流，作为 Agent 的 Tool）：查询/修改/取消预约</li>
+      </ol>
+    </div>
+    <div class="key-box"><div class="label">关键</div>只有中间的 Agent 是新项目，另外两个都是普通 RPA 工作流。Appointment Reply Workflow <strong>不直接调用</strong> Appointment Check Workflow。</div>
+
+    <div class="sub-heading">6. Data Manager：Agent vs RPA 工作流（必考）</div>
+    <table>
+      <tr><th>项目类型</th><th>声明什么</th></tr>
+      <tr><td><strong>Agent 项目</strong></td><td><strong>Inputs</strong>（需要被给予的数据）+ <strong>Outputs</strong>（返回的数据）</td></tr>
+      <tr><td><strong>RPA 工作流</strong></td><td><strong>Arguments</strong>（In/Out/InOut，数据进出工作流）+ <strong>Variables</strong>（工作流内部变量）</td></tr>
+    </table>
+    <div class="trap-box"><div class="label">易错</div>Data Manager 按钮在两种项目中看起来一样，但<strong>内容不同</strong>。题目常问"Agent 项目声明什么"——答案是 Inputs/Outputs，不是 Arguments/Variables。</div>
+
+    <div class="sub-heading">7. Arguments 三种方向</div>
+    <table>
+      <tr><th>方向</th><th>含义</th></tr>
+      <tr><td><strong>In</strong></td><td>由调用者传入工作流</td></tr>
+      <tr><td><strong>Out</strong></td><td>由工作流传回给调用者</td></tr>
+      <tr><td><strong>In/Out</strong></td><td>双向，谨慎使用</td></tr>
+    </table>
+    <div class="content-block"><p><strong>Variables</strong> 只在一个工作流内部可见；<strong>Arguments</strong> 对调用者可见。</p></div>
+
+    <div class="sub-heading">8. 两个 Handoff（数据传递）—— 必考对比</div>
+    <table>
+      <tr><th>维度</th><th>Handoff 1</th><th>Handoff 2</th></tr>
+      <tr><td>方向</td><td>Appointment Reply Workflow → Agent</td><td>Agent → Appointment Check Workflow（Tool）</td></tr>
+      <tr><td>谁来映射</td><td><strong>开发者手动映射</strong>（在 Run Job 中逐个填值）</td><td><strong>无人映射</strong>，Agent 运行时自动匹配</td></tr>
+      <tr><td>固定性</td><td>构建时固定，每次运行传相同字段</td><td>不同邮件产生不同值</td></tr>
+      <tr><td>名称匹配</td><td>需精确对应</td><td>按<strong>含义</strong>匹配，不需要精确名称一致</td></tr>
+    </table>
+    <div class="key-box"><div class="label">名称不要求精确匹配（Handoff 2）</div>System prompt 要求 CustomerName，工具声明 In_CustomerName，名字不同但仍能工作——因为 Agent 按含义理解工具的 Inputs。</div>
+
+    <div class="sub-heading">9. RPA 工作流作为 Agent 的 Tool</div>
+    <div class="content-block">
+      <ul>
+        <li>RPA 工作流的 <strong>In arguments</strong> 变成 Agent 需要填写的值</li>
+        <li>RPA 工作流的 <strong>Out argument</strong> 变成 Agent 读回的结果</li>
+        <li>Appointment Check Workflow 的 Out_ProcessReturn 返回四种结果之一：预约日期 / Appointment Change / Appointment Cancelled / Appointment not found</li>
+      </ul>
+    </div>
+
+    <div class="sub-heading">10. Agent 三个值的来源</div>
+    <div class="content-block">
+      <p>以一封客户邮件为例，Agent 提取：</p>
+      <ul>
+        <li><strong>In_CustomerName</strong>：来自<strong>邮箱地址</strong>（不是正文），格式化为 FirstName LastName</li>
+        <li><strong>In_CustomerDate</strong>：从正文中提取，<strong>重写为 yyyy-MM-dd HH:mm 格式</strong>（客户从不这样写）</li>
+        <li><strong>In_CustomerRequest</strong>：纯判断（Check/Change/Cancel），邮件中可能没有出现这个词</li>
+      </ul>
+    </div>
+
+    <div class="sub-heading">11. 发送邮件的设计原则</div>
+    <div class="content-block">
+      <ul>
+        <li>Agent <strong>起草</strong>回复，固定步骤 <strong>发送</strong>邮件</li>
+        <li>发送动作在 RPA 工作流中，<strong>不在 Agent 的 Tools 中</strong></li>
+        <li>邮件<strong>不可撤回</strong>，所以不可逆操作应在固定控制之下</li>
+        <li>使用 Send Email (Google Workspace) 通过 Gmail API 发送，不是 SMTP</li>
+      </ul>
+    </div>
+  </div>
+
+  <!-- ==================== WEEK 5 ==================== -->
+  <div class="week-section" id="week5">
+    <div class="week-header">
+      <span class="week-badge">WEEK 5</span>
+      <span class="week-title">自动化开发生命周期（Development Lifecycle）</span>
+    </div>
+
+    <div class="sub-heading">1. 八阶段（必考顺序）</div>
+    <div class="key-box"><div class="label">八阶段口诀</div>
+    <strong>Identify → Assess → Select → Design → Build → Test → Deploy → Maintain</strong></div>
+    <table>
+      <tr><th>#</th><th>阶段</th><th>核心活动</th><th>负责人</th></tr>
+      <tr><td>1</td><td><strong>Process Identification</strong></td><td>找候选流程，按好标准打分，确认 ROI 和利益相关方</td><td>Business + Automation Lead</td></tr>
+      <tr><td>2</td><td><strong>Assessment & Redesign</strong></td><td>记录 as-is，标注可自动化步骤，重设计 to-be 使输入适合机器人</td><td>Business Analyst + SME</td></tr>
+      <tr><td>3</td><td><strong>Tool & Vendor Selection</strong></td><td>比较平台能力和成本，权衡 attended/unattended、云/本地，做 PoC</td><td>IT + Procurement</td></tr>
+      <tr><td>4</td><td><strong>Solution Design</strong></td><td>写 PDD（业务视图）+ SDD（技术视图），定义异常/日志/升级，<strong>签字后才开发</strong></td><td>Solution Architect</td></tr>
+      <tr><td>5</td><td><strong>Development</strong></td><td>按 SDD 在开发环境构建，复用组件，实现日志和异常处理，同行评审+版本控制</td><td>RPA Developer</td></tr>
+      <tr><td>6</td><td><strong>Testing</strong></td><td>Unit → System → UAT，含破坏性测试和回退/前向测试</td><td>QA + Business Users</td></tr>
+      <tr><td>7</td><td><strong>Deployment & Hypercare</strong></td><td>部署到生产（有回退计划），7×24 密切监护，人工 Plan B 并行，通常 2-4 周</td><td>IT Ops + Automation Lead</td></tr>
+      <tr><td>8</td><td><strong>Maintenance & CoE</strong></td><td>监控健康、处理故障、管理变更管道、建立 CoE、将经验反馈到 Phase 1</td><td>Centre of Excellence</td></tr>
+    </table>
+
+    <div class="sub-heading">2. 四个阶段分组</div>
+    <div class="content-block">
+      <ul>
+        <li><strong>Discover</strong>（发现）：Phase 1–2</li>
+        <li><strong>Design</strong>（设计）：Phase 3–4</li>
+        <li><strong>Build</strong>（构建）：Phase 5–6</li>
+        <li><strong>Operate</strong>（运营）：Phase 7–8</li>
+      </ul>
+    </div>
+
+    <div class="sub-heading">3. PDD vs SDD（必考）</div>
+    <table>
+      <tr><th>维度</th><th>PDD</th><th>SDD</th></tr>
+      <tr><td>全称</td><td>Process Definition Document</td><td>Solution Design Document</td></tr>
+      <tr><td>视图</td><td><strong>业务视图</strong></td><td><strong>技术视图</strong></td></tr>
+      <tr><td>内容</td><td>流程目的/范围、as-is/to-be 步骤、业务规则、异常（业务视角）、交易量、截图</td><td>工作流架构、应用和选择器、数据和配置处理、日志审计、错误处理和重试</td></tr>
+      <tr><td>格式</td><td>DOCX</td><td>XLSX</td></tr>
+      <tr><td>完成阶段</td><td colspan="2">都在 <strong>Phase 4 Solution Design</strong> 完成并签字</td></tr>
+    </table>
+    <div class="trap-box"><div class="label">最重要的 gate</div>PDD 和 SDD <strong>签字确认后才能进入开发</strong>。大多数返工来自跳过这一步。Phase 4 不结束于 PDD+SDD 签字。</div>
+
+    <div class="sub-heading">4. Testing 三级测试</div>
+    <table>
+      <tr><th>级别</th><th>测试什么</th><th>要点</th></tr>
+      <tr><td><strong>Unit test</strong></td><td>单个函数</td><td>包括<strong>坏输入</strong>（如拼写错误的主题、重复文件名）</td></tr>
+      <tr><td><strong>System test</strong></td><td>端到端流程</td><td>跨场景运行：单 PDF、多 PDF、无 PDF、错误主题、重复发票</td></tr>
+      <tr><td><strong>UAT</strong></td><td>业务用户在真实场景运行</td><td>由业务签字确认</td></tr>
+    </table>
+    <div class="trap-box"><div class="label">必考：测试不只测正常路径</div>必须包含：
+    <ul>
+      <li><strong>Destructive testing</strong>（破坏性测试）：试图破坏系统</li>
+      <li><strong>Back testing</strong>（回测）：用历史发票测试</li>
+      <li><strong>Forward testing</strong>（前测）：试运行前测</li>
+    </ul>
+    题目常问"哪项说法错误"——"只需要验证正常路径"是错误选项。</div>
+
+    <div class="sub-heading">5. Hypercare（密切监护）</div>
+    <div class="content-block">
+      <ul>
+        <li>部署后的<strong>临时</strong>密切监护期</li>
+        <li>通常持续 <strong>2-4 周</strong></li>
+        <li>包括：7×24 监控、快速问题解决、并行的人工 Plan B</li>
+        <li>之后过渡到正常支持</li>
+      </ul>
+    </div>
+
+    <div class="sub-heading">6. CoE（Centre of Excellence，卓越中心）</div>
+    <div class="content-block">
+      <p>CoE 是将一次性项目转化为可复用能力的小团队，职责：</p>
+      <ul>
+        <li>制定开发标准和可复用组件</li>
+        <li>治理新自动化请求的管道</li>
+        <li>拥有监控、维护和支持</li>
+        <li>追踪收益并将经验反馈到 Phase 1</li>
+      </ul>
+    </div>
+    <div class="trap-box"><div class="label">易错</div>CoE <strong>不</strong>直接替代业务用户执行日常操作。题目常问"哪项不是 CoE 职责"。</div>
+
+    <div class="sub-heading">7. 十个模板文档链</div>
+    <table>
+      <tr><th>阶段分组</th><th>文档</th><th>格式</th></tr>
+      <tr><td rowspan="1">Discover (P1-2)</td><td>Process Assessment Tool</td><td>XLSX</td></tr>
+      <tr><td rowspan="3">Design (P3-4)</td><td>PDD Template</td><td>DOCX</td></tr>
+      <tr><td>SDD Template</td><td>XLSX</td></tr>
+      <tr><td>Application Access Tracker</td><td>XLSX</td></tr>
+      <tr><td rowspan="3">Build & Test (P5-6)</td><td>Test Scenario Template</td><td>XLSX</td></tr>
+      <tr><td>Test Case Template</td><td>XLSX</td></tr>
+      <tr><td>Traceability Matrix Template</td><td>XLSX</td></tr>
+      <tr><td rowspan="3">Operate (P7-8)</td><td>Process Run Book</td><td>DOCX</td></tr>
+      <tr><td>Issue Log</td><td>XLSX</td></tr>
+      <tr><td>Change Request Form</td><td>DOCX</td></tr>
+    </table>
+    <div class="key-box"><div class="label">文档链逻辑</div>每个文档是下一个的输入——跳过一个会在后面显现。维护是同一链条的缩小版循环：批准的变更请求从 Specify 重新进入。</div>
+
+    <div class="sub-heading">8. Traceability Matrix（追溯矩阵）的作用</div>
+    <div class="content-block">
+      <p>将每个需求链接到设计元素和测试用例。UAT 签字声称整个流程都测试过了——矩阵就是证据。<strong>未追溯的需求 = 未测试的需求</strong>，会在 Hypercare 中暴露。</p>
+    </div>
+
+    <div class="sub-heading">9. RACI 模型</div>
+    <table>
+      <tr><th>字母</th><th>含义</th></tr>
+      <tr><td><strong>R</strong></td><td>Responsible（负责执行）</td></tr>
+      <tr><td><strong>A</strong></td><td>Accountable（批准/最终负责）</td></tr>
+      <tr><td><strong>C</strong></td><td>Consulted（被咨询）</td></tr>
+      <tr><td><strong>I</strong></td><td>Informed（被告知）</td></tr>
+    </table>
+
+    <div class="sub-heading">10. 五大关键结论</div>
+    <div class="content-block">
+      <ol>
+        <li><strong>是生命周期，不是构建</strong>——八阶段各有输入、活动和产物，构建只是其中之一</li>
+        <li><strong>产物串联各阶段</strong>——管道喂设计，设计喂构建，构建喂测试</li>
+        <li><strong>Gate 控制质量</strong>——每阶段以 go/no-go 结束，不合适的流程或失败的测试在投入更多前停止</li>
+        <li><strong>先设计再构建</strong>——PDD 和 SDD 签字后才开发，大多数返工来自跳过</li>
+        <li><strong>运营，不只是部署</strong>——Hypercare、维护、CoE 让机器人存活，并将经验循环回 Phase 1</li>
+      </ol>
+    </div>
+  </div>
+
+  <!-- ==================== STRATEGY ==================== -->
+  <div class="strategy-section" id="strategy">
+    <h2>应试策略与易错点汇总</h2>
+
+    <div class="sub-heading">一、题型特征</div>
+    <div class="content-block">
+      <ul>
+        <li>30 道单选题，每题 4 个选项</li>
+        <li>大量题目问"下列哪项<strong>正确</strong>"或"下列哪项<strong>错误/不属于</strong>"</li>
+        <li>选项设计常包含"听起来合理但实际错误"的干扰项</li>
+      </ul>
+    </div>
+
+    <div class="sub-heading">二、最高频考点 Top 10</div>
+    <table>
+      <tr><th>#</th><th>考点</th><th>周次</th><th>关键记忆</th></tr>
+      <tr><td>1</td><td>RPA 定义 & 4 大误解</td><td>W1</td><td>软件/UI/规则/不替代系统/不是AI</td></tr>
+      <tr><td>2</td><td>Attended vs Unattended</td><td>W1</td><td>桌面/按需/按用户 vs 服务器/计划/按机器人</td></tr>
+      <tr><td>3</td><td>选流程 6 标准 & 失败原因</td><td>W1</td><td>大多数失败是选型失败，不是技术失败</td></tr>
+      <tr><td>4</td><td>控制三要素 Identity/Least Privilege/SoD</td><td>W1</td><td>自动化不能同时发起+批准交易</td></tr>
+      <tr><td>5</td><td>DataTable 是内存副本 + 索引从0</td><td>W2</td><td>必须写回；表头不算行</td></tr>
+      <tr><td>6</td><td>正则转义（\.）+ 常用模式</td><td>W2</td><td>. 是任意字符，\. 才是点号</td></tr>
+      <tr><td>7</td><td>文档理解五步顺序</td><td>W3</td><td>Digitise→Classify→Extract→Validate→Export</td></tr>
+      <tr><td>8</td><td>Predefined vs Generative Predefined</td><td>W3</td><td>模型定字段 vs 用户定字段</td></tr>
+      <tr><td>9</td><td>Agent 四要素 + System/User prompt 诊断</td><td>W4</td><td>全错查system，部分错查user</td></tr>
+      <tr><td>10</td><td>八阶段顺序 + PDD/SDD + 测试类型</td><td>W5</td><td>PDD业务/SDD技术，签字后才开发</td></tr>
+    </table>
+
+    <div class="sub-heading">三、最容易踩的 8 个陷阱</div>
+    <div class="trap-box"><div class="label">陷阱 1：DataTable 索引</div>第一行数据索引是 0，不是 1。表头行完全不算。题目常给"有表头+3行数据"问第一行数据索引。</div>
+    <div class="trap-box"><div class="label">陷阱 2：正则点号</div><code>.</code> = 任意字符，<code>\.</code> = 字面量点号。邮箱模式中的点号必须转义。</div>
+    <div class="trap-box"><div class="label">陷阱 3：新加坡电话 [689]</div>是字符集（6/8/9 三选一），不是"以689开头"。后跟 \d{7}，总共 8 位。</div>
+    <div class="trap-box"><div class="label">陷阱 4：SoD 职责分离</div>自动化也是系统用户，不能同时发起和批准同一笔交易。"因为是机器所以可以"是典型错误选项。</div>
+    <div class="trap-box"><div class="label">陷阱 5：Stage 3 不替代 Stage 1</div>Agentic automation 是 AI 做决策 + Robot 做执行，两者结合。AI 没有让 RPA 过时。</div>
+    <div class="trap-box"><div class="label">陷阱 6：Data Manager 内容不同</div>Agent 项目 = Inputs/Outputs；RPA 工作流 = Arguments/Variables。按钮看起来一样，内容不同。</div>
+    <div class="trap-box"><div class="label">陷阱 7：Handoff 2 不需要精确名称匹配</div>Agent 按含义匹配工具输入，system prompt 要 CustomerName，工具声明 In_CustomerName 也能工作。</div>
+    <div class="trap-box"><div class="label">陷阱 8：测试包含破坏性和回退/前向</div>Testing 不只是正常路径。Unit test 含坏输入，还需 destructive + back/forward testing。</div>
+
+    <div class="sub-heading">四、答题技巧</div>
+    <div class="content-block">
+      <ol>
+        <li><strong>注意题干中的"NOT"/"错误"/"不属于"</strong>——这类题占比高，读题时圈出来</li>
+        <li><strong>绝对化表述通常是错的</strong>——如"完全相同""总是""所有"，RPA 领域很少有绝对结论</li>
+        <li><strong>顺序题用排除法</strong>——五步法/八阶段题，先确定第一步和最后一步，再排除中间顺序错误的选项</li>
+        <li><strong>对比题抓核心差异</strong>——Attended/Unattended、Predefined/Generative、System/User prompt、PDD/SDD，记住"谁决定/谁负责/固定还是变化"这个维度</li>
+        <li><strong>正则题逐段读</strong>——从左到右拆解 ^...$，注意转义和数量词</li>
+      </ol>
+    </div>
+
+    <div class="tip-box"><div class="label">最后提醒</div>配合已有的 30 道模拟卷（Quiz1_备考模拟卷.html）做实战练习。模拟卷每题都有详细解析，做完后对照本提纲查漏补缺。祝考试顺利！</div>
+  </div>
+
+  <div class="footer">
+    PE6202 Quiz 1 复习提纲 · 基于 Week 1–5 课程笔记整理 · 配合模拟卷使用效果更佳
+  </div>
+
+</div>
+</body>
+</html>
