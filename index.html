@@ -1,0 +1,280 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="PE6202 Quiz 1 复习资料与练习入口" />
+  <title>PE6202 · Quiz 1 复习入口</title>
+  <style>
+    :root {
+      --navy: #102b4e;
+      --blue: #1f62c4;
+      --sky: #eaf3ff;
+      --ink: #14213d;
+      --muted: #64748b;
+      --line: #dbe5f0;
+      --paper: #f7faff;
+      --card: #ffffff;
+      --shadow: 0 18px 45px rgba(16, 43, 78, .10);
+    }
+
+    * { box-sizing: border-box; }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      margin: 0;
+      min-width: 320px;
+      color: var(--ink);
+      background:
+        radial-gradient(circle at 92% 3%, #dbeeff 0 10%, transparent 32%),
+        radial-gradient(circle at 3% 84%, #e5f5f2 0 8%, transparent 25%),
+        var(--paper);
+      font-family: "Noto Sans SC", "Microsoft YaHei", Inter, system-ui, sans-serif;
+    }
+
+    a { color: inherit; }
+
+    .shell { width: min(1080px, calc(100% - 36px)); margin: 0 auto; }
+
+    header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 18px;
+      padding: 28px 0 22px;
+    }
+
+    .brand { display: flex; align-items: center; gap: 11px; font-weight: 800; letter-spacing: -.02em; }
+
+    .brand-mark {
+      display: grid;
+      place-items: center;
+      width: 38px;
+      height: 38px;
+      border-radius: 12px;
+      color: #fff;
+      background: var(--navy);
+      font-size: 14px;
+      box-shadow: 0 6px 15px rgba(16, 43, 78, .22);
+    }
+
+    .term { color: var(--muted); font-size: 13px; }
+
+    .hero {
+      display: grid;
+      grid-template-columns: minmax(0, 1.3fr) minmax(255px, .7fr);
+      gap: 28px;
+      align-items: stretch;
+      margin: 20px 0 28px;
+    }
+
+    .hero-copy, .quick-start {
+      border: 1px solid var(--line);
+      border-radius: 24px;
+      background: rgba(255, 255, 255, .82);
+      box-shadow: var(--shadow);
+    }
+
+    .hero-copy { padding: clamp(28px, 5vw, 54px); }
+
+    .eyebrow {
+      margin: 0 0 12px;
+      color: var(--blue);
+      font-size: 12px;
+      font-weight: 800;
+      letter-spacing: .14em;
+      text-transform: uppercase;
+    }
+
+    h1 {
+      max-width: 680px;
+      margin: 0;
+      font-size: clamp(36px, 6vw, 64px);
+      line-height: 1.08;
+      letter-spacing: -.055em;
+    }
+
+    .intro {
+      max-width: 580px;
+      margin: 18px 0 0;
+      color: var(--muted);
+      font-size: 16px;
+      line-height: 1.8;
+    }
+
+    .quick-start {
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      padding: 28px;
+      color: #fff;
+      border-color: transparent;
+      background: linear-gradient(145deg, #153e73, #0d2748);
+    }
+
+    .quick-start h2 { margin: 0 0 12px; font-size: 21px; }
+    .quick-start p { margin: 0; color: #d9e8fa; line-height: 1.7; font-size: 14px; }
+
+    .primary-link {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      margin-top: 24px;
+      padding: 13px 15px;
+      border-radius: 14px;
+      background: #fff;
+      color: var(--navy);
+      font-size: 14px;
+      font-weight: 800;
+      text-decoration: none;
+      transition: transform .18s ease, box-shadow .18s ease;
+    }
+
+    .primary-link:hover, .primary-link:focus-visible { transform: translateY(-2px); box-shadow: 0 8px 20px rgba(0, 0, 0, .18); }
+    .arrow { font-size: 20px; line-height: 1; }
+
+    .section-heading { display: flex; align-items: baseline; justify-content: space-between; gap: 18px; margin: 40px 0 14px; }
+    .section-heading h2 { margin: 0; font-size: 25px; letter-spacing: -.03em; }
+    .section-heading p { margin: 0; color: var(--muted); font-size: 14px; }
+
+    .resources { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; }
+
+    .resource-link {
+      display: grid;
+      grid-template-columns: 42px 1fr auto;
+      gap: 14px;
+      align-items: center;
+      min-height: 102px;
+      padding: 18px;
+      border: 1px solid var(--line);
+      border-radius: 18px;
+      background: var(--card);
+      text-decoration: none;
+      box-shadow: 0 5px 18px rgba(16, 43, 78, .035);
+      transition: border-color .18s ease, box-shadow .18s ease, transform .18s ease;
+    }
+
+    .resource-link:hover, .resource-link:focus-visible {
+      border-color: #9fc4f4;
+      box-shadow: 0 13px 26px rgba(16, 43, 78, .10);
+      transform: translateY(-3px);
+      outline: none;
+    }
+
+    .file-badge {
+      display: grid;
+      place-items: center;
+      width: 42px;
+      height: 42px;
+      border-radius: 12px;
+      color: var(--blue);
+      background: var(--sky);
+      font-size: 11px;
+      font-weight: 900;
+      letter-spacing: .04em;
+    }
+
+    .resource-link.practice .file-badge { color: #0d7656; background: #e5f5ee; }
+    .resource-title { display: block; font-size: 16px; font-weight: 800; }
+    .resource-meta { display: block; margin-top: 5px; color: var(--muted); font-size: 13px; line-height: 1.4; }
+    .open { color: var(--blue); font-size: 20px; font-weight: 600; }
+
+    footer {
+      display: flex;
+      justify-content: space-between;
+      gap: 16px;
+      margin-top: 34px;
+      padding: 22px 0 30px;
+      border-top: 1px solid var(--line);
+      color: var(--muted);
+      font-size: 13px;
+    }
+
+    @media (max-width: 720px) {
+      header { padding-top: 20px; }
+      .term { display: none; }
+      .hero, .resources { grid-template-columns: 1fr; }
+      .section-heading { align-items: flex-start; flex-direction: column; gap: 5px; }
+      footer { flex-direction: column; }
+    }
+
+    @media (max-width: 400px) {
+      .shell { width: min(100% - 24px, 1080px); }
+      .hero-copy, .quick-start { border-radius: 19px; padding: 24px; }
+      .resource-link { grid-template-columns: 38px 1fr auto; gap: 11px; padding: 15px; }
+      .file-badge { width: 38px; height: 38px; }
+    }
+  </style>
+</head>
+<body>
+  <main class="shell">
+    <header>
+      <div class="brand"><span class="brand-mark">PE</span><span>PE6202</span></div>
+      <span class="term">Quiz 1 · 复习资料中心</span>
+    </header>
+
+    <section class="hero" aria-labelledby="page-title">
+      <div class="hero-copy">
+        <p class="eyebrow">Quiz 1 Study Hub</p>
+        <h1 id="page-title">集中复习，<br />从这里开始。</h1>
+        <p class="intro">这里汇总了 Quiz 1 的在线复习页、模拟卷和第 1–5 周课程笔记。选择任一资料即可在新页面中打开。</p>
+      </div>
+      <aside class="quick-start" aria-label="在线复习入口">
+        <div>
+          <h2>先看复习提纲</h2>
+          <p>用在线复习页快速梳理重点，再结合周讲义和模拟卷查漏补缺。</p>
+        </div>
+        <a class="primary-link" href="https://jeffuestcuog-hub.github.io/-/PE6202_Quiz1_Review.html" target="_blank" rel="noopener noreferrer">
+          <span>打开在线复习页</span><span class="arrow" aria-hidden="true">↗</span>
+        </a>
+      </aside>
+    </section>
+
+    <section aria-labelledby="materials-title">
+      <div class="section-heading">
+        <h2 id="materials-title">复习资料</h2>
+        <p>所有资料均为二级链接，可直接点击打开</p>
+      </div>
+      <div class="resources">
+        <a class="resource-link practice" href="quiz1-materials/Quiz1_备考模拟卷.html" target="_blank" rel="noopener noreferrer">
+          <span class="file-badge">QUIZ</span>
+          <span><span class="resource-title">Quiz 1 备考模拟卷</span><span class="resource-meta">30 道单选题练习</span></span>
+          <span class="open" aria-hidden="true">↗</span>
+        </a>
+        <a class="resource-link" href="quiz1-materials/Week%201%20notes%20v2.pdf" target="_blank" rel="noopener noreferrer">
+          <span class="file-badge">PDF</span>
+          <span><span class="resource-title">Week 1 notes</span><span class="resource-meta">第 1 周课程笔记</span></span>
+          <span class="open" aria-hidden="true">↗</span>
+        </a>
+        <a class="resource-link" href="quiz1-materials/Week%202%20notes.pdf" target="_blank" rel="noopener noreferrer">
+          <span class="file-badge">PDF</span>
+          <span><span class="resource-title">Week 2 notes</span><span class="resource-meta">第 2 周课程笔记</span></span>
+          <span class="open" aria-hidden="true">↗</span>
+        </a>
+        <a class="resource-link" href="quiz1-materials/Week%203%20notes.pdf" target="_blank" rel="noopener noreferrer">
+          <span class="file-badge">PDF</span>
+          <span><span class="resource-title">Week 3 notes</span><span class="resource-meta">第 3 周课程笔记</span></span>
+          <span class="open" aria-hidden="true">↗</span>
+        </a>
+        <a class="resource-link" href="quiz1-materials/Week%204%20Notes.pdf" target="_blank" rel="noopener noreferrer">
+          <span class="file-badge">PDF</span>
+          <span><span class="resource-title">Week 4 Notes</span><span class="resource-meta">第 4 周课程笔记</span></span>
+          <span class="open" aria-hidden="true">↗</span>
+        </a>
+        <a class="resource-link" href="quiz1-materials/Week%205%20notes.pdf" target="_blank" rel="noopener noreferrer">
+          <span class="file-badge">PDF</span>
+          <span><span class="resource-title">Week 5 notes</span><span class="resource-meta">第 5 周课程笔记</span></span>
+          <span class="open" aria-hidden="true">↗</span>
+        </a>
+      </div>
+    </section>
+
+    <footer>
+      <span>PE6202 · Quiz 1 Review</span>
+      <span>建议顺序：复习提纲 → 周笔记 → 模拟卷</span>
+    </footer>
+  </main>
+</body>
+</html>
