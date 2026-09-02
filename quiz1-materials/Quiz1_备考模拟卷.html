@@ -1,0 +1,807 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>PE6202 Quiz 1 备考模拟卷 — 30道单选题</title>
+<style>
+  :root {
+    --primary: #1a56db;
+    --primary-light: #e8effc;
+    --success: #057a55;
+    --success-bg: #e6f4ee;
+    --danger: #c81e1e;
+    --danger-bg: #fde8e8;
+    --warning: #b45309;
+    --warning-bg: #fdf3e7;
+    --gray-50: #f9fafb;
+    --gray-100: #f3f4f6;
+    --gray-200: #e5e7eb;
+    --gray-300: #d1d5db;
+    --gray-500: #6b7280;
+    --gray-700: #374151;
+    --gray-900: #111827;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+    background: var(--gray-50);
+    color: var(--gray-900);
+    line-height: 1.6;
+  }
+  .container { max-width: 900px; margin: 0 auto; padding: 24px 16px; }
+
+  /* Header */
+  .header {
+    background: linear-gradient(135deg, #1e3a8a 0%, #1a56db 100%);
+    color: white;
+    border-radius: 16px;
+    padding: 32px;
+    margin-bottom: 24px;
+    box-shadow: 0 4px 24px rgba(26,86,219,0.2);
+  }
+  .header h1 { font-size: 28px; margin-bottom: 8px; }
+  .header .subtitle { font-size: 15px; opacity: 0.9; margin-bottom: 16px; }
+  .stats { display: flex; gap: 24px; flex-wrap: wrap; }
+  .stat-item { background: rgba(255,255,255,0.15); border-radius: 8px; padding: 10px 16px; }
+  .stat-item .num { font-size: 22px; font-weight: 700; }
+  .stat-item .label { font-size: 12px; opacity: 0.85; }
+
+  /* Controls */
+  .controls {
+    display: flex;
+    gap: 12px;
+    margin-bottom: 24px;
+    flex-wrap: wrap;
+    align-items: center;
+  }
+  .btn {
+    padding: 10px 20px;
+    border: none;
+    border-radius: 8px;
+    font-size: 14px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.2s;
+  }
+  .btn-primary { background: var(--primary); color: white; }
+  .btn-primary:hover { background: #1e40af; }
+  .btn-outline { background: white; color: var(--primary); border: 1.5px solid var(--primary); }
+  .btn-outline:hover { background: var(--primary-light); }
+  .btn-success { background: var(--success); color: white; }
+  .btn-success:hover { background: #046344; }
+  .score-display {
+    margin-left: auto;
+    font-size: 16px;
+    font-weight: 600;
+    color: var(--gray-700);
+  }
+
+  /* Week section */
+  .week-section { margin-bottom: 32px; }
+  .week-title {
+    font-size: 18px;
+    font-weight: 700;
+    color: var(--primary);
+    padding: 12px 16px;
+    background: var(--primary-light);
+    border-radius: 8px;
+    margin-bottom: 16px;
+    border-left: 4px solid var(--primary);
+  }
+
+  /* Question card */
+  .question-card {
+    background: white;
+    border-radius: 12px;
+    padding: 20px 24px;
+    margin-bottom: 16px;
+    box-shadow: 0 1px 3px rgba(0,0,0,0.08);
+    border: 1px solid var(--gray-200);
+    transition: box-shadow 0.2s;
+  }
+  .question-card:hover { box-shadow: 0 4px 12px rgba(0,0,0,0.1); }
+  .q-header { display: flex; align-items: flex-start; gap: 12px; margin-bottom: 14px; }
+  .q-num {
+    background: var(--primary);
+    color: white;
+    font-weight: 700;
+    font-size: 14px;
+    min-width: 32px;
+    height: 32px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+  }
+  .q-text { font-size: 15px; font-weight: 600; color: var(--gray-900); padding-top: 4px; }
+  .q-tag {
+    display: inline-block;
+    font-size: 11px;
+    padding: 2px 8px;
+    border-radius: 4px;
+    background: var(--gray-100);
+    color: var(--gray-500);
+    margin-left: 8px;
+    font-weight: 500;
+  }
+
+  /* Options */
+  .options { list-style: none; }
+  .option {
+    padding: 10px 14px;
+    margin-bottom: 8px;
+    border: 1.5px solid var(--gray-200);
+    border-radius: 8px;
+    cursor: pointer;
+    transition: all 0.15s;
+    font-size: 14px;
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+  }
+  .option:hover { border-color: var(--primary); background: var(--primary-light); }
+  .option.selected { border-color: var(--primary); background: var(--primary-light); }
+  .option.correct { border-color: var(--success); background: var(--success-bg); }
+  .option.wrong { border-color: var(--danger); background: var(--danger-bg); }
+  .option-letter {
+    font-weight: 700;
+    color: var(--gray-500);
+    min-width: 20px;
+  }
+  .option.selected .option-letter { color: var(--primary); }
+  .option.correct .option-letter { color: var(--success); }
+  .option.wrong .option-letter { color: var(--danger); }
+
+  /* Answer reveal */
+  .answer-block {
+    margin-top: 14px;
+    padding: 14px 16px;
+    border-radius: 8px;
+    display: none;
+  }
+  .answer-block.show { display: block; }
+  .answer-block.correct-block { background: var(--success-bg); border-left: 3px solid var(--success); }
+  .answer-block.wrong-block { background: var(--danger-bg); border-left: 3px solid var(--danger); }
+  .answer-label { font-weight: 700; font-size: 13px; margin-bottom: 6px; }
+  .correct-block .answer-label { color: var(--success); }
+  .wrong-block .answer-label { color: var(--danger); }
+  .answer-text { font-size: 14px; color: var(--gray-700); }
+  .answer-text strong { color: var(--gray-900); }
+
+  /* Quick reference */
+  .reference-section {
+    background: white;
+    border-radius: 12px;
+    padding: 24px;
+    margin-bottom: 24px;
+    box-shadow: 0 1px 3px rgba(0,0,0,0.08);
+    border: 1px solid var(--gray-200);
+  }
+  .reference-section h2 {
+    font-size: 20px;
+    color: var(--primary);
+    margin-bottom: 16px;
+    padding-bottom: 8px;
+    border-bottom: 2px solid var(--primary-light);
+  }
+  .ref-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 16px; }
+  .ref-card {
+    padding: 14px;
+    background: var(--gray-50);
+    border-radius: 8px;
+    border: 1px solid var(--gray-200);
+  }
+  .ref-card h3 { font-size: 14px; color: var(--primary); margin-bottom: 8px; }
+  .ref-card ul { list-style: none; font-size: 13px; color: var(--gray-700); }
+  .ref-card li { padding: 3px 0; padding-left: 16px; position: relative; }
+  .ref-card li::before { content: "▸"; position: absolute; left: 0; color: var(--primary); }
+
+  .footer {
+    text-align: center;
+    padding: 24px;
+    color: var(--gray-500);
+    font-size: 13px;
+  }
+
+  @media (max-width: 600px) {
+    .header { padding: 20px; }
+    .header h1 { font-size: 22px; }
+    .question-card { padding: 16px; }
+  }
+</style>
+</head>
+<body>
+<div class="container">
+
+  <!-- Header -->
+  <div class="header">
+    <h1>PE6202 Quiz 1 备考模拟卷</h1>
+    <div class="subtitle">Robotic Process Automation — 30道单选题 · 覆盖Week 1–5</div>
+    <div class="stats">
+      <div class="stat-item"><div class="num">30</div><div class="label">题目总数</div></div>
+      <div class="stat-item"><div class="num">5</div><div class="label">覆盖周次</div></div>
+      <div class="stat-item"><div class="num">4</div><div class="label">选项/题</div></div>
+    </div>
+  </div>
+
+  <!-- Controls -->
+  <div class="controls">
+    <button class="btn btn-primary" onclick="revealAll()">显示全部答案</button>
+    <button class="btn btn-outline" onclick="hideAll()">隐藏全部答案</button>
+    <button class="btn btn-success" onclick="checkAll()">提交并评分</button>
+    <div class="score-display" id="scoreDisplay">得分：-- / 30</div>
+  </div>
+
+  <!-- Quick Reference -->
+  <div class="reference-section">
+    <h2>📋 考点速览</h2>
+    <div class="ref-grid">
+      <div class="ref-card">
+        <h3>Week 1 · RPA基础</h3>
+        <ul>
+          <li>RPA定义 & 4大误解</li>
+          <li>Attended vs Unattended</li>
+          <li>平台三组件：Studio/Robot/Orchestrator</li>
+          <li>选流程6标准 & 不适合6特征</li>
+          <li>7步交付生命周期</li>
+          <li>控制：Identity/Least Privilege/SoD</li>
+          <li>发展三阶段：Task→Intelligent→Agentic</li>
+        </ul>
+      </div>
+      <div class="ref-card">
+        <h3>Week 2 · 数据处理</h3>
+        <ul>
+          <li>DataTable是内存副本，需写回</li>
+          <li>行索引从0开始，表头不算行</li>
+          <li>Read Range的AddHeaders属性</li>
+          <li>写入：Overwrite/Append/Insert</li>
+          <li>正则：\d \w \s . + * ? {n,m}</li>
+          <li>邮箱模式 ^[\w\.]+@\w+\.\w+$</li>
+          <li>新加坡电话 ^[689]\d{7}$</li>
+        </ul>
+      </div>
+      <div class="ref-card">
+        <h3>Week 3 · PDF文档理解</h3>
+        <ul>
+          <li>5步：Digitise→Classify→Extract→Validate→Export</li>
+          <li>Extract Document Data四输入框</li>
+          <li>Document Data对象：.Value / .Confidence</li>
+          <li>Header fields vs Line items(Items表)</li>
+          <li>Predefined vs Generative Predefined</li>
+          <li>STP vs HITL，置信度阈值</li>
+          <li>Invoices模型：27字段+7行项目列</li>
+        </ul>
+      </div>
+      <div class="ref-card">
+        <h3>Week 4 · Agentic自动化</h3>
+        <ul>
+          <li>Agent四部分：Instructions/Context/Tools/Output</li>
+          <li>System prompt(固定) vs User prompt(每行变)</li>
+          <li>Data Manager：Agent用Inputs/Outputs</li>
+          <li>RPA工作流用Arguments(In/Out/InOut)</li>
+          <li>两个Handoff：手动映射 vs 自动匹配</li>
+          <li>RPA工作流可作为Agent的Tool</li>
+          <li>诊断：全错查system prompt，部分错查user prompt</li>
+        </ul>
+      </div>
+      <div class="ref-card">
+        <h3>Week 5 · 开发生命周期</h3>
+        <ul>
+          <li>8阶段：Identify→Assess→Select→Design→Build→Test→Deploy→Maintain</li>
+          <li>PDD(业务视图) + SDD(技术视图)，签字后才开发</li>
+          <li>测试：Unit→System→UAT，含destructive/back/forward</li>
+          <li>Hypercare通常2-4周</li>
+          <li>CoE：标准化、治理、监控、反馈</li>
+          <li>10个模板文档链</li>
+          <li>RACI：R负责/A批准/C咨询/I知情</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+
+  <!-- Questions will be injected by JS -->
+  <div id="questionsContainer"></div>
+
+  <div class="footer">
+    PE6202 Quiz 1 备考材料 · 基于Week 1–5课程笔记生成 · 祝考试顺利
+  </div>
+</div>
+
+<script>
+const questions = [
+  // ========== WEEK 1 (8题) ==========
+  {
+    week: "Week 1 · RPA基础",
+    q: "下列关于RPA的说法，哪一项是正确的？",
+    options: [
+      "RPA是一种物理机器人，在办公室中移动执行任务",
+      "RPA通过用户界面（UI）操作其他软件，如同人类操作一样",
+      "RPA本质上是人工智能，能够自主学习和推理",
+      "RPA需要替换现有的ERP系统才能运行"
+    ],
+    answer: 1,
+    explain: "RPA是<strong>软件</strong>，通过读取屏幕、点击、输入来操作其他软件的UI。它不是物理机器人、不是AI（标准RPA只遵循规则）、也不需要替换现有系统（它运行在现有系统之上）。"
+  },
+  {
+    week: "Week 1 · RPA基础",
+    q: "RPA与系统集成（System Integration）的主要区别是什么？",
+    options: [
+      "RPA更快更可靠，系统集成更慢",
+      "RPA通过API连接系统，系统集成通过UI操作",
+      "RPA通过用户界面操作，系统集成通过API或数据库直接连接",
+      "两者完全相同，只是名称不同"
+    ],
+    answer: 2,
+    explain: "系统集成是系统A通过API/数据库直接连接系统B，快速可靠但需要开发接口；RPA是机器人通过UI（点击和键盘）操作，适用于任何人能操作的应用，但屏幕变化时会失败。"
+  },
+  {
+    week: "Week 1 · RPA基础",
+    q: "关于Attended（有人值守）和Unattended（无人值守）机器人，下列哪项正确？",
+    options: [
+      "Attended机器人运行在服务器上，按计划启动",
+      "Unattended机器人由员工手动启动，在桌面运行",
+      "Attended机器人通常按用户数授权，Unattended通常按机器人数授权",
+      "两者的授权方式完全相同"
+    ],
+    answer: 2,
+    explain: "Attended运行在员工桌面、按需启动、按用户授权；Unattended运行在服务器/虚拟机、按计划或事件启动、按机器人授权。"
+  },
+  {
+    week: "Week 1 · RPA基础",
+    q: "UiPath平台的三个核心组件分别是什么？",
+    options: [
+      "Studio（设计）、Robot（执行）、Orchestrator（编排）",
+      "Designer、Runner、Manager",
+      "Developer、Executor、Controller",
+      "Builder、Agent、Console"
+    ],
+    answer: 0,
+    explain: "UiPath三组件：<strong>Studio</strong>（开发者拖拽/录制构建自动化）、<strong>Robot</strong>（执行鼠标键盘操作的程序）、<strong>Orchestrator</strong>（中央控制：部署、调度、凭证、队列、日志）。"
+  },
+  {
+    week: "Week 1 · RPA基础",
+    q: "选择适合自动化的流程时，以下哪项<strong>不属于</strong>六个好的标准？",
+    options: [
+      "高交易量（High volume）",
+      "基于规则（Rule-based）",
+      "需要专业判断（Requires professional judgement）",
+      "稳定的系统（Stable systems）"
+    ],
+    answer: 2,
+    explain: "六个标准是：High volume、Rule-based、Structured input、Stable process、Stable systems、Low exception rate。需要专业判断的流程<strong>不适合</strong>标准RPA，因为规则无法穷尽判断。"
+  },
+  {
+    week: "Week 1 · RPA基础",
+    q: "RPA自动化项目失败的最常见原因是什么？",
+    options: [
+      "技术不够先进",
+      "选择了错误的流程（选型失败）",
+      "机器人运行速度太慢",
+      "许可证费用太高"
+    ],
+    answer: 1,
+    explain: "课程明确指出：'Selecting the right process matters more than building it well. Most failures are selection failures.' 大多数失败是组织/选型问题，而非技术问题。"
+  },
+  {
+    week: "Week 1 · RPA基础",
+    q: "RPA领域发展的三个阶段按顺序是？",
+    options: [
+      "Agentic automation → Intelligent automation → Task automation",
+      "Task automation → Intelligent automation → Agentic automation",
+      "Intelligent automation → Task automation → Agentic automation",
+      "Task automation → Agentic automation → Intelligent automation"
+    ],
+    answer: 1,
+    explain: "Stage 1 <strong>Task automation</strong>（规则机器人，结构化数据）→ Stage 2 <strong>Intelligent automation</strong>（RPA+文档理解+ML）→ Stage 3 <strong>Agentic automation</strong>（AI代理规划决策+机器人执行）。Stage 3不替代Stage 1。"
+  },
+  {
+    week: "Week 1 · RPA基础",
+    q: "关于RPA的控制含义（Control implications），下列哪项说法<strong>错误</strong>？",
+    options: [
+      "自动化需要自己的命名账户，不能借用人类登录",
+      "应授予最小权限（Least privilege），而非广泛访问权",
+      "自动化可以同时发起和批准同一笔交易，因为它是机器",
+      "自动化代码需要版本控制、审查和测试"
+    ],
+    answer: 2,
+    explain: "适用于人类用户的控制同样适用于自动化。<strong>职责分离（Segregation of Duties）</strong>要求不能由同一主体既发起又批准交易，自动化也不例外。"
+  },
+
+  // ========== WEEK 2 (6题) ==========
+  {
+    week: "Week 2 · 数据处理",
+    q: "关于DataTable，下列哪项说法是正确的？",
+    options: [
+      "DataTable是电子表格的实时链接，修改它会立即反映在表格中",
+      "DataTable是内存中的副本，修改后必须写回表格才会生效",
+      "DataTable的行索引从1开始",
+      "表头行算作DataTable的第一行数据"
+    ],
+    answer: 1,
+    explain: "DataTable是<strong>内存中的副本</strong>，不是实时链接。修改副本不会改变原表格，必须用Write Range写回。行索引从<strong>0</strong>开始，表头行不算数据行。"
+  },
+  {
+    week: "Week 2 · 数据处理",
+    q: "一个DataTable有表头行（FirstName, Email, Status）和3行数据。第一行数据（Aisha）的索引是多少？",
+    options: [
+      "索引0",
+      "索引1",
+      "索引2",
+      "索引3"
+    ],
+    answer: 0,
+    explain: "行索引从<strong>0</strong>开始，表头行不算数据行。所以第一行数据Aisha的索引是0。这是常见陷阱——'plus two'练习中的偏移来源。"
+  },
+  {
+    week: "Week 2 · 数据处理",
+    q: "正则表达式中，\\d 代表什么？",
+    options: [
+      "任何字母",
+      "任何数字",
+      "任何空白字符",
+      "任何字符"
+    ],
+    answer: 1,
+    explain: "\\d = any digit（任何数字）；\\w = letter/digit/underscore；\\s = whitespace；. = any character。"
+  },
+  {
+    week: "Week 2 · 数据处理",
+    q: "正则表达式 ^\\d{4}-\\d{2}-\\d{2}$ 最可能用于验证什么格式？",
+    options: [
+      "邮箱地址",
+      "手机号码",
+      "日期（如2026-04-30）",
+      "金额（如1280.00）"
+    ],
+    answer: 2,
+    explain: "^\\d{4}-\\d{2}-\\d{2}$ 匹配4位数字-2位数字-2位数字，即日期格式 YYYY-MM-DD。课程中明确列出此模式用于验证日期。"
+  },
+  {
+    week: "Week 2 · 数据处理",
+    q: "正则表达式 ^[\\w\\.]+@\\w+\\.\\w+$ 中，为什么点号（.）前面要加反斜杠（\\.）？",
+    options: [
+      "为了让点号匹配任何字符",
+      "因为点号在正则中有特殊含义（匹配任意字符），加反斜杠转义后才表示字面量的点号",
+      "反斜杠是装饰性的，没有实际作用",
+      "加反斜杠是为了让点号匹配数字"
+    ],
+    answer: 1,
+    explain: "点号（.）在正则中表示'任何字符'。要匹配实际的句号（如邮箱中的.com），必须用<strong>\\.</strong>转义。同理+、*、?、括号、$等符号也需要转义才能表示字面量。"
+  },
+  {
+    week: "Week 2 · 数据处理",
+    q: "新加坡电话号码正则 ^[689]\\d{7}$ 的含义是？",
+    options: [
+      "以6、8或9开头，后跟7位数字，共8位",
+      "以6、8或9开头，后跟8位数字，共9位",
+      "任意8位数字",
+      "以689开头的电话号码"
+    ],
+    answer: 0,
+    explain: "[689]表示第一个数字是6、8或9中的一个；\\d{7}表示后跟恰好7位数字。总共8位数字。这是新加坡手机和座机的标准格式。"
+  },
+
+  // ========== WEEK 3 (6题) ==========
+  {
+    week: "Week 3 · PDF文档理解",
+    q: "文档数据提取（Document Data Extraction）的五个步骤按顺序是？",
+    options: [
+      "Extract → Digitise → Classify → Validate → Export",
+      "Digitise → Classify → Extract → Validate → Export",
+      "Classify → Digitise → Extract → Export → Validate",
+      "Digitise → Extract → Classify → Validate → Export"
+    ],
+    answer: 1,
+    explain: "五步顺序：<strong>Digitise</strong>（文件转文字，记录位置，扫描件走OCR）→ <strong>Classify</strong>（判断文档类型，选对模型）→ <strong>Extract</strong>（读取字段值和置信度）→ <strong>Validate</strong>（按阈值/规则/人工检查）→ <strong>Export</strong>（写入目标位置）。"
+  },
+  {
+    week: "Week 3 · PDF文档理解",
+    q: "在UiPath的Extract Document Data活动中，Project选择'Predefined'、Extractor选择'Invoices'意味着什么？",
+    options: [
+      "需要自己训练一个发票识别模型",
+      "使用UiPath预训练的发票模型，字段列表固定，无需编写prompt或训练",
+      "使用生成式AI，由用户自定义字段",
+      "只能读取PDF中的文本，不能提取结构化字段"
+    ],
+    answer: 1,
+    explain: "<strong>Predefined</strong>模型是UiPath已训练好的专用模型，字段列表固定（Invoices模型有27个字段+7个行项目列+货币分类器），无需训练或编写prompt。两个下拉框即可开始提取。"
+  },
+  {
+    week: "Week 3 · PDF文档理解",
+    q: "Document Data对象中，每个字段除了.Value之外，还携带哪个属性？",
+    options: [
+      ".Score（0-100分）",
+      ".Confidence（0-1的置信度）",
+      ".Accuracy（百分比）",
+      ".Reliability（布尔值）"
+    ],
+    answer: 1,
+    explain: "每个字段都有<strong>.Value</strong>（模型读取的文本）和<strong>.Confidence</strong>（0到1的置信度）。置信度用于决定哪些文档需要人工审核（HITL）。"
+  },
+  {
+    week: "Week 3 · PDF文档理解",
+    q: "关于Predefined和Generative Predefined两种模型，下列哪项说法正确？",
+    options: [
+      "两者都由用户自定义字段列表",
+      "Predefined的字段由模型决定且固定；Generative Predefined由用户定义字段名和指令",
+      "Generative Predefined不需要训练，字段列表也是固定的",
+      "Predefined适用于任何文档类型，包括租赁合同和服务协议"
+    ],
+    answer: 1,
+    explain: "<strong>Predefined</strong>：模型决定字段（固定列表），适用于全球通用的标准文档（发票、收据、护照等）。<strong>Generative Predefined</strong>：用户自己定义字段名和指令，适用于没有标准模型的文档（租约、服务协议、政策等），但更慢、计费不同。"
+  },
+  {
+    week: "Week 3 · PDF文档理解",
+    q: "STP（Straight Through Processing）率指的是什么？",
+    options: [
+      "机器人处理速度的指标",
+      "所有字段都通过置信度阈值和算术检查、无需人工干预即可完成处理的文档比例",
+      "系统正常运行时间的比例",
+      "发票被正确分类的比例"
+    ],
+    answer: 1,
+    explain: "<strong>STP</strong>是指文档所有依赖字段都通过置信度阈值和算术检查，被读取、写入、关闭而无需任何人查看的比例。与之相对的是<strong>HITL</strong>（Human in the Loop），即字段不达标时由人工确认或纠正。"
+  },
+  {
+    week: "Week 3 · PDF文档理解",
+    q: "在发票处理中，Header fields和Line items的区别是？",
+    options: [
+      "Header fields是表格，Line items是单个值",
+      "Header fields每个文档一个值（如VendorName、TotalAmount）；Line items是一个表格，行数取决于发票有多少行商品",
+      "两者完全相同，只是名称不同",
+      "Line items只能有一行数据"
+    ],
+    answer: 1,
+    explain: "<strong>Header fields</strong>：整个文档一个值（VendorName、InvoiceNumber、InvoiceDate、TotalAmount等）。<strong>Line items</strong>：一个表格（Items），包含Description、Quantity、UnitPrice、LineAmount等列，行数取决于发票商品行数。处理时需要嵌套循环：外层遍历PDF，内层遍历行项目。"
+  },
+
+  // ========== WEEK 4 (5题) ==========
+  {
+    week: "Week 4 · Agentic自动化",
+    q: "Agentic Automation（智能体自动化）的核心特征是什么？",
+    options: [
+      "开发者在设计时确定每一步操作",
+      "语言模型被赋予目标、工具集和自由选择权，在运行时决定调用哪个工具及传递什么值",
+      "完全替代RPA，不再需要Activities",
+      "只能处理结构化数据"
+    ],
+    answer: 1,
+    explain: "Agentic automation的核心是：你提供<strong>指令和工具</strong>，模型在<strong>运行时</strong>（而非设计时）决定步骤。模型不直接点击/读表/发邮件，这些仍由RPA Activities执行。"
+  },
+  {
+    week: "Week 4 · Agentic自动化",
+    q: "一个Agent的四个组成部分是？",
+    options: [
+      "Code、Data、Output、Log",
+      "Instructions、Context、Tools、Output",
+      "Input、Process、Output、Feedback",
+      "Trigger、Activities、Selectors、Variables"
+    ],
+    answer: 1,
+    explain: "Agent四部分：<strong>Instructions</strong>（system prompt：角色、规则、可用工具）、<strong>Context</strong>（user prompt：当前客户邮件等变化数据）、<strong>Tools</strong>（Agent可调用的RPA工作流）、<strong>Output</strong>（必须返回的内容，如回复文本）。"
+  },
+  {
+    week: "Week 4 · Agentic自动化",
+    q: "关于System prompt和User prompt，下列哪项正确？",
+    options: [
+      "System prompt每次运行都变化，User prompt固定不变",
+      "System prompt是固定的常驻指令（角色、规则、输出格式），User prompt是每次运行变化的数据（如当前邮件）",
+      "两者完全相同，可以互换",
+      "User prompt包含角色定义，System prompt包含客户数据"
+    ],
+    answer: 1,
+    explain: "<strong>System prompt</strong>：固定的常驻指令，包含角色、步骤、规则、输出格式，每次运行相同。<strong>User prompt</strong>：每次运行变化，携带当前客户的邮件正文和地址等。诊断技巧：全错查system prompt，部分行错查user prompt或数据。"
+  },
+  {
+    week: "Week 4 · Agentic自动化",
+    q: "在Data Manager中，Agent项目和RPA工作流项目分别声明什么？",
+    options: [
+      "Agent项目声明Arguments和Variables；RPA工作流声明Inputs和Outputs",
+      "Agent项目声明Inputs和Outputs；RPA工作流声明Arguments和Variables",
+      "两者都声明Inputs和Outputs",
+      "两者都声明Arguments和Variables"
+    ],
+    answer: 1,
+    explain: "Data Manager按钮在两种项目中看起来相同，但内容不同：<strong>Agent项目</strong>声明Inputs（需要被给予的数据）和Outputs（返回的数据）；<strong>RPA工作流</strong>声明Arguments（In/Out/InOut，数据进出工作流）和Variables（工作流内部变量）。"
+  },
+  {
+    week: "Week 4 · Agentic自动化",
+    q: "关于两个Handoff（数据传递），下列哪项说法正确？",
+    options: [
+      "两个Handoff都需要开发者手动映射字段",
+      "Handoff 1（RPA工作流→Agent）需要手动映射；Handoff 2（Agent→RPA工具）由Agent在运行时自动匹配工具输入，无需手动映射",
+      "两个Handoff都由Agent自动处理",
+      "Handoff 2需要精确匹配字段名，否则会报错"
+    ],
+    answer: 1,
+    explain: "<strong>Handoff 1</strong>（Appointment Reply Workflow → Agent）：开发者用Run Job手动映射每个值，固定。<strong>Handoff 2</strong>（Agent → Appointment Check Workflow工具）：没有映射步骤，Agent读取工具的Inputs并在运行时选择值，按含义匹配而非精确名称（如system prompt要CustomerName，工具声明In_CustomerName，仍能工作）。"
+  },
+
+  // ========== WEEK 5 (5题) ==========
+  {
+    week: "Week 5 · 开发生命周期",
+    q: "自动化开发生命周期的八个阶段按正确顺序是？",
+    options: [
+      "Process Identification → Assessment & Redesign → Tool & Vendor Selection → Solution Design → Development → Testing → Deployment & Hypercare → Maintenance & CoE",
+      "Solution Design → Process Identification → Development → Testing → Deployment",
+      "Development → Testing → Design → Deployment → Maintenance",
+      "Process Identification → Solution Design → Assessment → Tool Selection → Development → Testing → Deployment → Maintenance"
+    ],
+    answer: 0,
+    explain: "八阶段顺序：<strong>1.Process Identification</strong>（找流程）→ <strong>2.Assessment & Redesign</strong>（评估重设计）→ <strong>3.Tool & Vendor Selection</strong>（选工具）→ <strong>4.Solution Design</strong>（方案设计PDD+SDD）→ <strong>5.Development</strong>（开发）→ <strong>6.Testing</strong>（测试）→ <strong>7.Deployment & Hypercare</strong>（部署+密切监护）→ <strong>8.Maintenance & CoE</strong>（维护+卓越中心）。"
+  },
+  {
+    week: "Week 5 · 开发生命周期",
+    q: "PDD和SDD分别是什么？它们在哪个阶段完成？",
+    options: [
+      "PDD是技术设计文档，SDD是业务流程文档；在Development阶段完成",
+      "PDD（Process Definition Document）是业务视图的流程定义，SDD（Solution Design Document）是技术视图的自动化方案；在Solution Design阶段完成并签字后才开始开发",
+      "PDD和SDD都是测试文档；在Testing阶段完成",
+      "PDD是项目计划，SDD是预算表；在Process Identification阶段完成"
+    ],
+    answer: 1,
+    explain: "<strong>PDD</strong>（Process Definition Document）：业务视图，包含流程目的/范围、as-is/to-be步骤、业务规则、异常、交易量等。<strong>SDD</strong>（Solution Design Document）：技术视图，包含工作流架构、应用和选择器、数据处理、日志审计、错误处理等。两者在<strong>Phase 4 Solution Design</strong>阶段签字确认，之后才能进入开发。大多数返工来自跳过此步骤。"
+  },
+  {
+    week: "Week 5 · 开发生命周期",
+    q: "关于Testing阶段，下列哪项说法<strong>错误</strong>？",
+    options: [
+      "Unit test测试单个函数，包括坏输入",
+      "System test测试端到端流程",
+      "UAT（User Acceptance Testing）由业务用户在真实场景上运行并签字",
+      "测试只需要验证正常路径，不需要测试破坏性场景和回退/前向测试"
+    ],
+    answer: 3,
+    explain: "Testing阶段包括：<strong>Unit test</strong>（单函数+坏输入）→ <strong>System test</strong>（端到端）→ <strong>UAT</strong>（业务用户真实场景签字）。课程明确要求包含<strong>destructive testing</strong>（试图破坏系统）和<strong>back/forward testing</strong>（用历史发票回测+试运行前测）。"
+  },
+  {
+    week: "Week 5 · 开发生命周期",
+    q: "Hypercare（密切监护）阶段通常持续多长时间？",
+    options: [
+      "1-2天",
+      "2-4周",
+      "3-6个月",
+      "永久持续"
+    ],
+    answer: 1,
+    explain: "Hypercare是部署后的临时密切监护期，通常<strong>2-4周</strong>，包括7x24监控、快速问题解决、并行的人工Plan B。之后过渡到正常支持。"
+  },
+  {
+    week: "Week 5 · 开发生命周期",
+    q: "Centre of Excellence（CoE，卓越中心）的主要职责不包括以下哪项？",
+    options: [
+      "制定开发标准和可复用组件",
+      "治理新自动化请求的管道",
+      "负责监控、维护和支持",
+      "直接替代业务用户执行所有日常操作"
+    ],
+    answer: 3,
+    explain: "CoE是将一次性项目转化为可复用能力的小团队，职责包括：制定开发标准和可复用组件、治理新自动化请求管道、拥有监控/维护/支持、追踪收益并将经验反馈到Phase 1。它<strong>不</strong>直接替代业务用户执行日常操作。"
+  }
+];
+
+// Render questions
+const container = document.getElementById('questionsContainer');
+let currentWeek = '';
+
+questions.forEach((q, idx) => {
+  if (q.week !== currentWeek) {
+    currentWeek = q.week;
+    const weekDiv = document.createElement('div');
+    weekDiv.className = 'week-section';
+    weekDiv.id = 'week-' + currentWeek.replace(/\s/g, '-');
+    weekDiv.innerHTML = `<div class="week-title">${currentWeek}</div>`;
+    weekDiv.dataset.week = currentWeek;
+    container.appendChild(weekDiv);
+  }
+
+  const weekSection = container.querySelector(`[data-week="${currentWeek}"]`);
+  const card = document.createElement('div');
+  card.className = 'question-card';
+  card.id = 'q' + idx;
+
+  let optionsHTML = '';
+  q.options.forEach((opt, oi) => {
+    const letter = String.fromCharCode(65 + oi);
+    optionsHTML += `
+      <li class="option" data-q="${idx}" data-opt="${oi}" onclick="selectOption(${idx}, ${oi})">
+        <span class="option-letter">${letter}</span>
+        <span>${opt}</span>
+      </li>`;
+  });
+
+  const answerLetter = String.fromCharCode(65 + q.answer);
+  card.innerHTML = `
+    <div class="q-header">
+      <div class="q-num">${idx + 1}</div>
+      <div class="q-text">${q.q}</div>
+    </div>
+    <ul class="options">${optionsHTML}</ul>
+    <div class="answer-block" id="answer-${idx}">
+      <div class="answer-label">正确答案：${answerLetter}　|　你的选择：<span id="userChoice-${idx}">未作答</span></div>
+      <div class="answer-text">${q.explain}</div>
+    </div>
+  `;
+  weekSection.appendChild(card);
+});
+
+const userAnswers = {};
+
+function selectOption(qIdx, optIdx) {
+  userAnswers[qIdx] = optIdx;
+  const card = document.getElementById('q' + qIdx);
+  const options = card.querySelectorAll('.option');
+  options.forEach((opt, i) => {
+    opt.classList.remove('selected');
+    if (i === optIdx) opt.classList.add('selected');
+  });
+}
+
+function revealAll() {
+  questions.forEach((q, idx) => {
+    const block = document.getElementById('answer-' + idx);
+    const card = document.getElementById('q' + idx);
+    const options = card.querySelectorAll('.option');
+    const userChoice = userAnswers[idx];
+
+    block.classList.add('show');
+    if (userChoice !== undefined) {
+      document.getElementById('userChoice-' + idx).textContent = String.fromCharCode(65 + userChoice);
+      block.className = 'answer-block show ' + (userChoice === q.answer ? 'correct-block' : 'wrong-block');
+    } else {
+      block.className = 'answer-block show correct-block';
+    }
+
+    options.forEach((opt, i) => {
+      opt.classList.remove('selected', 'correct', 'wrong');
+      if (i === q.answer) opt.classList.add('correct');
+      if (userChoice !== undefined && i === userChoice && userChoice !== q.answer) opt.classList.add('wrong');
+    });
+  });
+}
+
+function hideAll() {
+  questions.forEach((q, idx) => {
+    document.getElementById('answer-' + idx).classList.remove('show');
+    const card = document.getElementById('q' + idx);
+    card.querySelectorAll('.option').forEach(opt => opt.classList.remove('correct', 'wrong'));
+  });
+}
+
+function checkAll() {
+  let correct = 0;
+  let answered = 0;
+  questions.forEach((q, idx) => {
+    const block = document.getElementById('answer-' + idx);
+    const card = document.getElementById('q' + idx);
+    const options = card.querySelectorAll('.option');
+    const userChoice = userAnswers[idx];
+
+    if (userChoice !== undefined) {
+      answered++;
+      if (userChoice === q.answer) correct++;
+    }
+
+    block.classList.add('show');
+    if (userChoice !== undefined) {
+      document.getElementById('userChoice-' + idx).textContent = String.fromCharCode(65 + userChoice);
+      block.className = 'answer-block show ' + (userChoice === q.answer ? 'correct-block' : 'wrong-block');
+    } else {
+      block.className = 'answer-block show correct-block';
+    }
+
+    options.forEach((opt, i) => {
+      opt.classList.remove('selected', 'correct', 'wrong');
+      if (i === q.answer) opt.classList.add('correct');
+      if (userChoice !== undefined && i === userChoice && userChoice !== q.answer) opt.classList.add('wrong');
+    });
+  });
+
+  document.getElementById('scoreDisplay').textContent = `得分：${correct} / 30（已作答 ${answered} 题）`;
+  document.getElementById('scoreDisplay').style.color = correct >= 24 ? 'var(--success)' : correct >= 18 ? 'var(--warning)' : 'var(--danger)';
+}
+</script>
+</body>
+</html>
